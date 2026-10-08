@@ -18,6 +18,9 @@ namespace CompleteTools
         /// <summary>Whether <paramref name="objectName"/> got a data block, so a recipe may name it.</summary>
         public static bool IsRegistered(string objectName) => Registered.Contains(objectName);
 
+        /// <summary>The object names that got a data block.</summary>
+        public static IEnumerable<string> RegisteredNames => Registered;
+
         /// <summary>
         /// Call from <c>IMod.EarlyInit</c>: runtime data blocks are refused once ScriptableData has
         /// started loading.
