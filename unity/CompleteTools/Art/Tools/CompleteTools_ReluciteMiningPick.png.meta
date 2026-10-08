@@ -131,14 +131,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0c72eb1aae4224ce29632f275095e6df
+      spriteID: 1046b4adcc6e38c641d63270bd874fbc
       internalID: 1642283765
       vertices: []
       indices: 
@@ -153,14 +153,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bffdf37c057144d05b77dcd9669c07e2
+      spriteID: f61f4bcd54bfa933fcca64cb53be4d4e
       internalID: -238441992
       vertices: []
       indices: 
@@ -175,14 +175,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 584cb72406cd141eba39842e712627ca
+      spriteID: 89d61b0f5fe161a451569dc2c4f8acbc
       internalID: 1181717465
       vertices: []
       indices: 
@@ -197,14 +197,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b61ce6b8ab1c4dcf9dcb3c1aa3b5e4f
+      spriteID: 4c62a26694dfa46d101908454e7793b0
       internalID: 218663755
       vertices: []
       indices: 
@@ -219,15 +219,37 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: caa60ddfa86a6478caa27da781ff64a1
+      spriteID: 870703699b9c60dac6409bcbf7c12102
       internalID: 755347954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CompleteTools_ReluciteMiningPick_4_gap01
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 40
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e57eb0385fb563bb2d4ea40dc01890
+      internalID: -1234118607
       vertices: []
       indices: 
       edges: []
@@ -241,14 +263,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baa93e4c182244dbe87d734f361f9a79
+      spriteID: f4c889c3cdfa6165477ea6a543c194db
       internalID: -1334028261
       vertices: []
       indices: 
@@ -263,14 +285,14 @@ TextureImporter:
         width: 40
         height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9133f70e74dd74bfa9319336f1740ff8
+      spriteID: 574583f4bf26b2209f307bbc693196cd
       internalID: -69356257
       vertices: []
       indices: 
@@ -295,6 +317,7 @@ TextureImporter:
       CompleteTools_ReluciteMiningPick_2: 1181717465
       CompleteTools_ReluciteMiningPick_3: 218663755
       CompleteTools_ReluciteMiningPick_4: 755347954
+      CompleteTools_ReluciteMiningPick_4_gap01: -1234118607
       CompleteTools_ReluciteMiningPick_5: -1334028261
       CompleteTools_ReluciteMiningPick_6: -69356257
   mipmapLimitGroupName: 

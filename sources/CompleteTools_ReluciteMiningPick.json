@@ -1,0 +1,27 @@
+{
+  "exclude": [
+    "Reference pickaxe_solarite"
+  ],
+  "cells": {
+    "grid": 40,
+    "boxes": [
+      [
+        40,
+        0
+      ]
+    ]
+  },
+  "sheetWidth": 120,
+  "gutter": 0,
+  "guid": "bf16c9a96b8d24f8f8d17f17faa9aa04",
+  "internalIds": {
+    "CompleteTools_ReluciteMiningPick_0": 1642283765,
+    "CompleteTools_ReluciteMiningPick_1": -238441992,
+    "CompleteTools_ReluciteMiningPick_2": 1181717465,
+    "CompleteTools_ReluciteMiningPick_3": 218663755,
+    "CompleteTools_ReluciteMiningPick_4": 755347954,
+    "CompleteTools_ReluciteMiningPick_4_gap01": -1234118607,
+    "CompleteTools_ReluciteMiningPick_5": -1334028261,
+    "CompleteTools_ReluciteMiningPick_6": -69356257
+  }
+}

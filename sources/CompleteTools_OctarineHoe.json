@@ -1,0 +1,28 @@
+{
+  "exclude": [
+    "Reference hoe_scarlet"
+  ],
+  "cells": {
+    "grid": 40,
+    "boxes": [
+      [
+        40,
+        0
+      ]
+    ]
+  },
+  "sheetWidth": 120,
+  "gutter": 0,
+  "guid": "efe3e5039d6c85c3c04d8604d881dc4a",
+  "internalIds": {
+    "CompleteTools_OctarineHoe_0": -1833403212,
+    "CompleteTools_OctarineHoe_1": 1339936072,
+    "CompleteTools_OctarineHoe_2": 1639479935,
+    "CompleteTools_OctarineHoe_3": 965844813,
+    "CompleteTools_OctarineHoe_4": -1489450361,
+    "CompleteTools_OctarineHoe_4_gap01": 959779995,
+    "CompleteTools_OctarineHoe_5": 643553097,
+    "CompleteTools_OctarineHoe_6": -343998161,
+    "CompleteTools_OctarineHoe_7": -236121445
+  }
+}

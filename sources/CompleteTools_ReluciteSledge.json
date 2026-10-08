@@ -1,0 +1,27 @@
+{
+  "exclude": [
+    "Reference sledge_octarine"
+  ],
+  "cells": {
+    "grid": 40,
+    "boxes": [
+      [
+        40,
+        0
+      ]
+    ]
+  },
+  "sheetWidth": 120,
+  "gutter": 0,
+  "guid": "d7fd524618bda1e3b5231550fc3b7e68",
+  "internalIds": {
+    "CompleteTools_ReluciteSledge_0": 330591536,
+    "CompleteTools_ReluciteSledge_1": -406783228,
+    "CompleteTools_ReluciteSledge_2": 1569182689,
+    "CompleteTools_ReluciteSledge_3": -440239412,
+    "CompleteTools_ReluciteSledge_4": 1742340742,
+    "CompleteTools_ReluciteSledge_4_gap01": -1565638625,
+    "CompleteTools_ReluciteSledge_5": -1049733622,
+    "CompleteTools_ReluciteSledge_6": -1289709554
+  }
+}
