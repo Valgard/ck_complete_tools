@@ -33,6 +33,65 @@ namespace CompleteTools.Tests
                 && s.Entries.Where(e => e.Item == null).All(e => e.Gate == Gate.Always);
         }
 
+        private static StationPlan Station(string name) => ToolCatalog.Stations.First(s => s.Station == name);
+
+        private static List<SlotState> Slots(int count, params int[] placeholders)
+        {
+            var list = new List<SlotState>();
+            for (int i = 0; i < count; i++)
+                list.Add(placeholders.Contains(i) ? new SlotState(true, null) : new SlotState(false, "Vanilla" + i));
+            return list;
+        }
+
+        private static string Writes(PlanResult r) => string.Join(",", r.Writes.Select(w => w.Index + ":" + (w.Item ?? "-")));
+
+        private static void CheckSlotPlanner()
+        {
+            var wood = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), true);
+            Check("VanillaList_WritesAllEntries", wood.Errors.Count == 0 && !wood.StationSkipped && Writes(wood) == "17:-,18:CompleteTools_WoodSledge");
+            var woodOff = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), false);
+            Check(
+                "SettingOff_YieldsSameIndicesWithNone",
+                woodOff.Writes.Select(w => w.Index).SequenceEqual(wood.Writes.Select(w => w.Index)) && woodOff.Writes.All(w => w.Item == null)
+            );
+            var vanillaSledge = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3, 4), false);
+            Check("SettingOff_KeepsUngatedItems", Writes(vanillaSledge) == "2:CompleteTools_SolariteShovel,3:CompleteTools_SolariteHoe,4:-");
+            var gal = SlotPlanner.Plan(Station("GalaxiteWorkbench"), Slots(18, 3, 4, 5), true);
+            Check("GapStation_OverwritesExistingNone", gal.Errors.Count == 0 && Writes(gal) == "3:CompleteTools_GalaxiteHoe,4:GalaxiteSledge");
+            var sol = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 4), true);
+            Check(
+                "GapOccupied_SkipsThatEntryOnly",
+                !sol.StationSkipped
+                    && Writes(sol) == "2:CompleteTools_SolariteShovel,4:CompleteTools_SolariteSledge"
+                    && sol.Errors.Count == 1
+                    && sol.Errors[0].Contains("3")
+                    && sol.Errors[0].Contains("Vanilla3")
+            );
+            var longer = SlotPlanner.Plan(Station("IronWorkBench"), Slots(19), true);
+            Check(
+                "LongerList_AppendsAfterForeignEntries",
+                longer.Errors.Count == 0 && Writes(longer) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
+            );
+            var shorter = SlotPlanner.Plan(Station("IronWorkBench"), Slots(17), true);
+            Check("ShorterList_StillAlignsWindow", shorter.Errors.Count == 0 && Writes(shorter) == "17:-,18:IronSledge,19:StoneSeeder");
+            var sixth = SlotPlanner.Plan(Station("CopperWorkbench"), Slots(30), true);
+            Check("SixthWindow_SkipsStation", sixth.StationSkipped && sixth.Writes.Count == 0 && sixth.Errors.Count == 1 && sixth.Errors[0].Contains("6"));
+            bool onBoundary = true;
+            foreach (var s in ToolCatalog.Stations.Where(s => s.Entries.Any(e => e.Placement == Placement.Window)))
+            {
+                for (int n = 8; n <= 29; n++)
+                {
+                    var r = SlotPlanner.Plan(s, Slots(n), true);
+                    if (r.StationSkipped)
+                        continue;
+                    var first = r.Writes.First(w => w.Item != null);
+                    if (first.Index % 6 != 0)
+                        onBoundary = false;
+                }
+            }
+            Check("WindowAlwaysStartsOnBoundary", onBoundary);
+        }
+
         private static int Main()
         {
             var tools = ToolCatalog.NewTools;
@@ -71,6 +130,7 @@ namespace CompleteTools.Tests
                     && loot.Any(l => l.Table == "SolariteChest" && l.ObjectName == "CompleteTools_SolariteSledge" && l.Weight == 0.024f)
                     && loot.Any(l => l.Table == "ReluciteChest" && l.ObjectName == "CompleteTools_ReluciteSledge" && l.Weight == 0.04f)
             );
+            CheckSlotPlanner();
             return failures == 0 ? 0 : 1;
         }
     }
