@@ -44,10 +44,11 @@ namespace CompleteTools
                     continue;
                 }
 
+                // Only other mods' seeds are in the lookup this early; ObjectIdVerifier catches counter-assigned clashes.
                 foreach (var pair in lookup)
                 {
                     if (pair.Value == id)
-                        Debug.LogError($"[CompleteTools] ObjectID {fixedId} for {name} is already held by {pair.Key}; both objects will collide");
+                        Debug.LogError($"[CompleteTools] ObjectID {fixedId} for {name} is already seeded for {pair.Key}; both objects will collide");
                 }
 
                 lookup[name] = id;

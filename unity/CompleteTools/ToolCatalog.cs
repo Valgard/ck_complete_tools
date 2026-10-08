@@ -126,6 +126,7 @@ namespace CompleteTools
             return all;
         }
 
+        // Append new tools at the end and never reorder: FixedObjectIds probes collisions in this order.
         public static readonly IReadOnlyList<ToolDef> NewTools = new ToolDef[]
         {
             Tool("WoodSledge", "Sledge", "Wood", 0.6f, 1),

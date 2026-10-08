@@ -121,8 +121,11 @@ namespace CompleteTools.Tests
             );
             Check("FixedIds_AllDistinct", ids.Values.Distinct().Count() == ids.Count);
             Check(
-                "FixedIds_RangeAboveCounterBelow16Bit",
-                FixedObjectIds.RangeStart > 32768 + 10000 && FixedObjectIds.RangeStart + FixedObjectIds.RangeSize <= 65535
+                "FixedIds_RangeClearOfCounterAndSmall",
+                // The counter starts at 32768; the property table is dense up to the highest id, so stay far from millions.
+                FixedObjectIds.RangeStart
+                    > 32768 + 10000
+                    && FixedObjectIds.RangeStart + FixedObjectIds.RangeSize <= 100000
             );
             Check("FixedIds_Pinned", ExpectedIds.Count == ids.Count && ExpectedIds.All(e => ids.TryGetValue(e.Key, out int id) && id == e.Value));
             var probed = FixedObjectIds.Assign(new[] { "A", "A", "B" });

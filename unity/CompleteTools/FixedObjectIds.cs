@@ -8,7 +8,7 @@ namespace CompleteTools
     /// </summary>
     public static class FixedObjectIds
     {
-        /// <summary>First id of the reserved range, far above where the conversion counter (from 32768) reaches.</summary>
+        /// <summary>First id of the reserved range, far above where the conversion counter (from 32768) reaches; ids are ints, no 16-bit limit applies.</summary>
         public const int RangeStart = 50000;
 
         /// <summary>Number of ids in the reserved range: 50000–59999.</summary>
