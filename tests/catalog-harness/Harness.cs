@@ -92,6 +92,64 @@ namespace CompleteTools.Tests
             Check("WindowAlwaysStartsOnBoundary", onBoundary);
         }
 
+        // Pinned: a changed value renumbers an item, and a client and server on different versions then disagree.
+        private static readonly Dictionary<string, int> ExpectedIds = new Dictionary<string, int>
+        {
+            ["CompleteTools_WoodSledge"] = 51229,
+            ["CompleteTools_CopperFishingRod"] = 52800,
+            ["CompleteTools_OctarineHoe"] = 55125,
+            ["CompleteTools_GalaxiteHoe"] = 56791,
+            ["CompleteTools_SolariteHoe"] = 52495,
+            ["CompleteTools_ReluciteHoe"] = 54581,
+            ["CompleteTools_SolariteShovel"] = 57918,
+            ["CompleteTools_ReluciteShovel"] = 59040,
+            ["CompleteTools_ReluciteMiningPick"] = 56966,
+            ["CompleteTools_ReluciteFishingRod"] = 50156,
+            ["CompleteTools_SolariteSledge"] = 54363,
+            ["CompleteTools_ReluciteSledge"] = 53633,
+        };
+
+        private static void CheckFixedObjectIds()
+        {
+            var ids = FixedObjectIds.ByName;
+            var names = ToolCatalog.NewTools.Select(t => t.ObjectName).ToList();
+            Check(
+                "FixedIds_EveryNameInRange",
+                names.All(n => ids.ContainsKey(n))
+                    && ids.Count == names.Count
+                    && ids.Values.All(id => id >= FixedObjectIds.RangeStart && id < FixedObjectIds.RangeStart + FixedObjectIds.RangeSize)
+            );
+            Check("FixedIds_AllDistinct", ids.Values.Distinct().Count() == ids.Count);
+            Check(
+                "FixedIds_RangeAboveCounterBelow16Bit",
+                FixedObjectIds.RangeStart > 32768 + 10000 && FixedObjectIds.RangeStart + FixedObjectIds.RangeSize <= 65535
+            );
+            Check("FixedIds_Pinned", ExpectedIds.Count == ids.Count && ExpectedIds.All(e => ids.TryGetValue(e.Key, out int id) && id == e.Value));
+            var probed = FixedObjectIds.Assign(new[] { "A", "A", "B" });
+            int slotA = FixedObjectIds.RangeStart + (int)(FixedObjectIds.Fnv1a32("A") % FixedObjectIds.RangeSize);
+            Check("FixedIds_DuplicateNameKeepsFirst", probed.Count == 2 && probed["A"] == slotA);
+            Check("FixedIds_CollisionProbesToNextSlot", CollisionProbes());
+        }
+
+        // Finds two names that hash to the same slot and checks the second moves one slot up.
+        private static bool CollisionProbes()
+        {
+            var bySlot = new Dictionary<uint, string>();
+            for (int i = 0; ; i++)
+            {
+                string name = "probe" + i;
+                uint slot = FixedObjectIds.Fnv1a32(name) % FixedObjectIds.RangeSize;
+                if (!bySlot.TryGetValue(slot, out string first))
+                {
+                    bySlot[slot] = name;
+                    continue;
+                }
+                var ids = FixedObjectIds.Assign(new[] { first, name });
+                int expectedSecond = FixedObjectIds.RangeStart + (int)((slot + 1) % FixedObjectIds.RangeSize);
+                return ids[first] == FixedObjectIds.RangeStart + (int)slot && ids[name] == expectedSecond;
+            }
+        }
+
         private static int Main()
         {
             var tools = ToolCatalog.NewTools;
@@ -131,6 +189,7 @@ namespace CompleteTools.Tests
                     && loot.Any(l => l.Table == "ReluciteChest" && l.ObjectName == "CompleteTools_ReluciteSledge" && l.Weight == 0.04f)
             );
             CheckSlotPlanner();
+            CheckFixedObjectIds();
             return failures == 0 ? 0 : 1;
         }
     }

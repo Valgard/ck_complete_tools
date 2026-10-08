@@ -19,5 +19,6 @@
     <Compile Include="Harness.cs" />
     <Compile Include="../../unity/CompleteTools/ToolCatalog.cs" />
     <Compile Include="../../unity/CompleteTools/SlotPlanner.cs" />
+    <Compile Include="../../unity/CompleteTools/FixedObjectIds.cs" />
   </ItemGroup>
 </Project>

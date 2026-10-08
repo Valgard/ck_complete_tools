@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using PugMod;
 using UnityEngine;
@@ -23,6 +24,9 @@ namespace CompleteTools
 
                 // Runtime data blocks are refused once ScriptableData has started loading.
                 ItemRegistration.RegisterAll(API.ModLoader.LoadedMods.FirstOrDefault(m => m.Handlers.Contains(this)));
+
+                // Must precede the database conversion, which numbers every object it finds unmapped.
+                ObjectIdSeeder.SeedAll(ItemRegistration.RegisteredNames);
             }
             catch (Exception e)
             {
@@ -87,6 +91,28 @@ namespace CompleteTools
                         ? $"[CompleteTools] ObjectID {pair.Key} = None (unresolved)"
                         : $"[CompleteTools] ObjectID {pair.Key} = {(int)pair.Value}"
                 );
+            }
+            CheckFixedIds(ids);
+        }
+
+        // A collision is otherwise silent: the database merges duplicate ObjectIDs and their properties overwrite each other.
+        private static void CheckFixedIds(Dictionary<string, ObjectID> ids)
+        {
+            var lookup = ObjectIdSeeder.Lookup();
+            if (lookup == null)
+                return;
+
+            var holders = lookup.ToLookup(pair => pair.Value, pair => pair.Key);
+            foreach (var pair in ids)
+            {
+                if (!FixedObjectIds.ByName.TryGetValue(pair.Key, out int fixedId))
+                    continue;
+                if ((int)pair.Value != fixedId)
+                    Debug.LogError(
+                        $"[CompleteTools] ObjectID {pair.Key} resolved to {(int)pair.Value}, not its fixed {fixedId}; client and server may disagree"
+                    );
+                foreach (var other in holders[pair.Value].Where(n => n != pair.Key))
+                    Debug.LogError($"[CompleteTools] ObjectID {(int)pair.Value} of {pair.Key} is also held by {other}; the two objects collide");
             }
         }
 

@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using PugMod;
+using UnityEngine;
+
+namespace CompleteTools
+{
+    /// <summary>Puts each registered tool's <see cref="FixedObjectIds"/> value into the game's name-to-ObjectID lookup.</summary>
+    public static class ObjectIdSeeder
+    {
+        /// <summary>The game's lookup, or null (logged) if the authoring API is not the expected type.</summary>
+        public static Dictionary<string, ObjectID> Lookup()
+        {
+            var lookup = (API.Authoring as ModAPIAuthoring)?.ObjectIDLookup;
+            if (lookup == null)
+                Debug.LogError("[CompleteTools] API.Authoring is not a ModAPIAuthoring; ObjectIDs cannot be fixed and may differ between client and server");
+            return lookup;
+        }
+
+        /// <summary>Call from <c>IMod.EarlyInit</c>, after the data blocks are registered and before the database conversion.</summary>
+        public static void SeedAll(IEnumerable<string> registeredNames)
+        {
+            // The conversion counter numbers modded objects in database order, which other mods' random-address
+            // blocks reshuffle per process, so client and server would disagree. An id already in this lookup
+            // becomes the object's preferred index and bypasses the counter.
+            var lookup = Lookup();
+            if (lookup == null)
+                return;
+
+            foreach (var name in registeredNames)
+            {
+                if (!FixedObjectIds.ByName.TryGetValue(name, out int fixedId))
+                {
+                    Debug.LogError($"[CompleteTools] {name} has no fixed ObjectID; it is not in the catalogue");
+                    continue;
+                }
+                var id = (ObjectID)fixedId;
+
+                if (lookup.TryGetValue(name, out var existing))
+                {
+                    if (existing != id)
+                        Debug.LogError(
+                            $"[CompleteTools] {name} is already mapped to ObjectID {(int)existing}, not its fixed {fixedId}; client and server may disagree"
+                        );
+                    continue;
+                }
+
+                foreach (var pair in lookup)
+                {
+                    if (pair.Value == id)
+                        Debug.LogError($"[CompleteTools] ObjectID {fixedId} for {name} is already held by {pair.Key}; both objects will collide");
+                }
+
+                lookup[name] = id;
+            }
+        }
+    }
+}

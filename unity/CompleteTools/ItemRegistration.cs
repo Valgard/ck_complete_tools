@@ -53,7 +53,8 @@ namespace CompleteTools
 
                 // A fixed address, not the random-GUID overload: the database bank sorts its blocks
                 // by address before converting them, so a per-launch Guid.NewGuid() could let client
-                // and dedicated server number the modded ObjectIDs differently.
+                // and dedicated server number the modded ObjectIDs differently. ObjectIdSeeder fixes
+                // the ids outright; this keeps our own blocks from adding randomness should seeding fail.
                 var block = API.DataBlocks.CreateRuntimeInstance<EntityAuthoringDataBlock>(mod.ModId, AddressFor(tool.ObjectName));
                 block.prefab = authoring.gameObject;
                 block.name = tool.ObjectName;
