@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using PugMod;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -19,6 +20,9 @@ namespace CompleteTools
             {
                 // Bake-time setting: must be bound before the database conversion.
                 Settings.Register(this);
+
+                // Runtime data blocks are refused once ScriptableData has started loading.
+                ItemRegistration.RegisterAll(API.ModLoader.LoadedMods.FirstOrDefault(m => m.Handlers.Contains(this)));
             }
             catch (Exception e)
             {
@@ -30,6 +34,7 @@ namespace CompleteTools
         {
             try
             {
+                WorkbenchInjector.ApplyAll(Settings.LootToolsCraftable);
                 Debug.Log("[CompleteTools] Mod initialized.");
             }
             catch (Exception e)

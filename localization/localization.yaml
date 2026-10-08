@@ -24,3 +24,14 @@ CompleteTools-Config:
     hint: "Toggle label - loot-only tools craftable at the workbench."
     en: "Loot-only tools craftable"
     de: "Beute-Werkzeuge herstellbar"
+
+# Item names and tooltip bodies, looked up as Items/<objectName> and Items/<objectName>Desc.
+Items:
+  CompleteTools_ReluciteMiningPick:
+    hint: "Item name - pickaxe of the Relucite tier, in the game's wording."
+    en: "Relucite Pickaxe"
+    de: "Reluzit-Spitzhacke"
+  CompleteTools_ReluciteMiningPickDesc:
+    hint: "Tooltip body - one line."
+    en: "A pickaxe forged from Relucite. Cuts through the walls of Breaker's Reach."
+    de: "Eine aus Reluzit geschmiedete Spitzhacke. Durchschlägt die Wände der Brecherweite."
