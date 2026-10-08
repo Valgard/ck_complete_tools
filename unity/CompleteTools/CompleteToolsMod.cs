@@ -1,5 +1,7 @@
+using System;
 using PugMod;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace CompleteTools
 {
@@ -10,17 +12,57 @@ namespace CompleteTools
     /// </summary>
     public sealed class CompleteToolsMod : IMod
     {
-        public void EarlyInit() { }
+        // Every body is wrapped: the loader reports only the first exception any mod throws.
+        public void EarlyInit()
+        {
+            try
+            {
+                // Bake-time setting: must be bound before the database conversion.
+                Settings.Register(this);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[CompleteTools] EarlyInit: {e}");
+            }
+        }
 
         public void Init()
         {
-            Debug.Log("[CompleteTools] Mod initialized.");
+            try
+            {
+                Debug.Log("[CompleteTools] Mod initialized.");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[CompleteTools] Init: {e}");
+            }
         }
 
-        public void ModObjectLoaded(Object obj) { }
+        public void ModObjectLoaded(Object obj)
+        {
+            try { }
+            catch (Exception e)
+            {
+                Debug.LogError($"[CompleteTools] ModObjectLoaded: {e}");
+            }
+        }
 
-        public void Shutdown() { }
+        public void Shutdown()
+        {
+            try { }
+            catch (Exception e)
+            {
+                Debug.LogError($"[CompleteTools] Shutdown: {e}");
+            }
+        }
 
-        public void Update() { }
+        public void Update()
+        {
+            try { }
+            catch (Exception e)
+            {
+                Debug.LogError($"[CompleteTools] Update: {e}");
+            }
+        }
     }
 }

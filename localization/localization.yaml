@@ -12,3 +12,15 @@
 # Leaf keys stay unquoted. The generator rejects a U+2026 ellipsis and a U+2014
 # em dash in values: the game's thin font crashes on the first and renders the
 # second as a plain hyphen. Write '...' and '-'.
+
+# Mod Settings Menu section (Options -> Mod settings): labels are looked up as
+# <ModId>-Config/<key>, the section hint as <ModId>-Config/_hint.
+CompleteTools-Config:
+  _hint:
+    hint: "Section hint shown under the Complete Tools heading."
+    en: "Hammers, Garden Trowel and Hand Drills at the workbench. Takes effect after a restart."
+    de: "Hämmer, Gartenschaufel und Handbohrer an der Werkbank. Wirkt nach einem Neustart."
+  lootToolsCraftable:
+    hint: "Toggle label - loot-only tools craftable at the workbench."
+    en: "Loot-only tools craftable"
+    de: "Beute-Werkzeuge herstellbar"
