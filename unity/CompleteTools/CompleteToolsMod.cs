@@ -28,6 +28,9 @@ namespace CompleteTools
 
                 // Must precede the database conversion, which numbers every object it finds unmapped.
                 ObjectIdSeeder.SeedAll(ItemRegistration.RegisteredNames);
+
+                // CoreLib resolves the names to ObjectIDs at the loot table conversion, after the seeds above.
+                LootRegistration.RegisterAll();
             }
             catch (Exception e)
             {
