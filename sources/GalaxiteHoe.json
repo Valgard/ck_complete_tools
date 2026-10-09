@@ -1,0 +1,29 @@
+{
+  "exclude": [
+    "Reference hoe_scarlet",
+    "GalaxiteHoe_emissive"
+  ],
+  "cells": {
+    "grid": 40,
+    "boxes": [
+      [
+        40,
+        0
+      ]
+    ]
+  },
+  "sheetWidth": 120,
+  "gutter": 0,
+  "guid": "76ecf880aa4c278e54ed4d43e720f999",
+  "internalIds": {
+    "GalaxiteHoe_0": 1832705238,
+    "GalaxiteHoe_1": 1592499473,
+    "GalaxiteHoe_2": 65616204,
+    "GalaxiteHoe_3": -1306453335,
+    "GalaxiteHoe_4": -1585630013,
+    "GalaxiteHoe_4_gap01": -84475952,
+    "GalaxiteHoe_5": -771728933,
+    "GalaxiteHoe_6": -305179229,
+    "GalaxiteHoe_7": 1005235677
+  }
+}

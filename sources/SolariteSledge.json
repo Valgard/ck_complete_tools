@@ -1,0 +1,27 @@
+{
+  "exclude": [
+    "Reference sledge_octarine"
+  ],
+  "cells": {
+    "grid": 40,
+    "boxes": [
+      [
+        40,
+        0
+      ]
+    ]
+  },
+  "sheetWidth": 120,
+  "gutter": 0,
+  "guid": "0bf173bcc68ad3c29bddba3b5c6f2985",
+  "internalIds": {
+    "SolariteSledge_0": 1591480952,
+    "SolariteSledge_1": 42239448,
+    "SolariteSledge_2": 1318215657,
+    "SolariteSledge_3": -327776168,
+    "SolariteSledge_4": 392379367,
+    "SolariteSledge_4_gap01": -1198617197,
+    "SolariteSledge_5": -1619477343,
+    "SolariteSledge_6": -841966920
+  }
+}

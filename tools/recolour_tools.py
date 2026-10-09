@@ -281,41 +281,41 @@ RECIPES = {
 
 # objectName -> (vanilla source sheet, recipe). Order = ToolCatalog.NewTools.
 TOOLS = {
-    "CompleteTools_WoodSledge": ("sledge_copper", "copper->wood"),
-    "CompleteTools_CopperFishingRod": ("fishing_rod_tin", "tin->copper rod"),
-    "CompleteTools_OctarineHoe": ("hoe_scarlet", "scarlet->octarine"),
-    "CompleteTools_GalaxiteHoe": ("hoe_scarlet", "scarlet->galaxite"),
-    "CompleteTools_SolariteHoe": ("hoe_scarlet", "scarlet->solarite"),
-    "CompleteTools_ReluciteHoe": ("hoe_scarlet", "scarlet->relucite"),
-    "CompleteTools_SolariteShovel": ("shovel_octarine", "octarine->solarite"),
-    "CompleteTools_ReluciteShovel": ("shovel_octarine", "octarine->relucite"),
-    "CompleteTools_ReluciteMiningPick": ("pickaxe_solarite", "solarite->relucite pick"),
-    "CompleteTools_ReluciteFishingRod": ("fishing_rod_solarite", "solarite->relucite rod"),
-    "CompleteTools_SolariteSledge": ("sledge_octarine", "octarine->solarite"),
-    "CompleteTools_ReluciteSledge": ("sledge_octarine", "octarine->relucite"),
+    "WoodSledge": ("sledge_copper", "copper->wood"),
+    "CopperFishingRod": ("fishing_rod_tin", "tin->copper rod"),
+    "OctarineHoe": ("hoe_scarlet", "scarlet->octarine"),
+    "GalaxiteHoe": ("hoe_scarlet", "scarlet->galaxite"),
+    "SolariteHoe": ("hoe_scarlet", "scarlet->solarite"),
+    "ReluciteHoe": ("hoe_scarlet", "scarlet->relucite"),
+    "SolariteShovel": ("shovel_octarine", "octarine->solarite"),
+    "ReluciteShovel": ("shovel_octarine", "octarine->relucite"),
+    "ReluciteMiningPick": ("pickaxe_solarite", "solarite->relucite pick"),
+    "ReluciteFishingRod": ("fishing_rod_solarite", "solarite->relucite rod"),
+    "SolariteSledge": ("sledge_octarine", "octarine->solarite"),
+    "ReluciteSledge": ("sledge_octarine", "octarine->relucite"),
 }
 
 # Tools whose sheet also gets an emissive sheet, and the vanilla pairs that
 # say which colours glow.
-EMISSIVE = {"CompleteTools_GalaxiteHoe": ["shovel_galaxite", "pickaxe_galaxite", "sledge_galaxite"]}
+EMISSIVE = {"GalaxiteHoe": ["shovel_galaxite", "pickaxe_galaxite", "sledge_galaxite"]}
 
 # Sheets a prefab already references: the GUID and every internalID it may use
 # stay as they are.
 PINNED = {
-    "CompleteTools_ReluciteMiningPick": {
+    "ReluciteMiningPick": {
         "guid": "bf16c9a96b8d24f8f8d17f17faa9aa04",
         "internalIds": {
-            "CompleteTools_ReluciteMiningPick_0": 1642283765,
-            "CompleteTools_ReluciteMiningPick_1": -238441992,
-            "CompleteTools_ReluciteMiningPick_2": 1181717465,
-            "CompleteTools_ReluciteMiningPick_3": 218663755,
-            "CompleteTools_ReluciteMiningPick_4": 755347954,
-            "CompleteTools_ReluciteMiningPick_5": -1334028261,
-            "CompleteTools_ReluciteMiningPick_6": -69356257,
+            "ReluciteMiningPick_0": 1642283765,
+            "ReluciteMiningPick_1": -238441992,
+            "ReluciteMiningPick_2": 1181717465,
+            "ReluciteMiningPick_3": 218663755,
+            "ReluciteMiningPick_4": 755347954,
+            "ReluciteMiningPick_5": -1334028261,
+            "ReluciteMiningPick_6": -69356257,
         },
     },
 }
-META_TEMPLATE = SHEETS / "CompleteTools_ReluciteMiningPick.png.meta"
+META_TEMPLATE = SHEETS / "ReluciteMiningPick.png.meta"
 
 
 def pixels(img):
@@ -630,6 +630,12 @@ def write_pixaki(path, tool, size, reference, groups, palette):
 # --------------------------------------------------------------------------
 
 
+# The sheets were first cut under names that carried this prefix, and their GUIDs and
+# internalIDs were derived from those names. Keeping the derivation on the old names
+# keeps every sheet's identity stable across the rename of the items.
+LEGACY_PREFIX = "CompleteTools_"
+
+
 def internal_id(name):
     """Same hash as pixaki_to_sheet.internal_id, so a pin equals the unpinned value."""
     return int.from_bytes(hashlib.sha1(name.encode("utf-8")).digest()[:4], "little", signed=True)
@@ -640,14 +646,14 @@ def definition(sheet, width, names, exclude):
     pinned = PINNED.get(sheet, {})
     pins = dict(pinned.get("internalIds", {}))
     for name in sorted(names):
-        pins.setdefault(name, internal_id(name))
+        pins.setdefault(name, internal_id(LEGACY_PREFIX + name))
     return {
         "exclude": exclude,
         "cells": {"grid": CELL, "boxes": [[CELL, 0]]},
         "sheetWidth": width,
         "gutter": 0,
         "guid": pinned.get("guid")
-        or hashlib.md5(f"CompleteTools sheet {sheet}".encode()).hexdigest(),
+        or hashlib.md5(f"CompleteTools sheet {LEGACY_PREFIX}{sheet}".encode()).hexdigest(),
         "internalIds": dict(sorted(pins.items())),
     }
 

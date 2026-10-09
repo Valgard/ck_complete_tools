@@ -102,10 +102,10 @@ namespace CompleteTools
     public static class ToolCatalog
     {
         private static ToolDef Tool(string name, string kind, string material, float power, int size) =>
-            new ToolDef("CompleteTools_" + name, kind, material, power, size, size > 1);
+            new ToolDef(name, kind, material, power, size, size > 1);
 
         private static SlotEntry New(int index, string name, Placement placement, Gate gate = Gate.Always) =>
-            new SlotEntry(index, "CompleteTools_" + name, false, gate, placement);
+            new SlotEntry(index, name, false, gate, placement);
 
         private static SlotEntry Vanilla(int index, string name, Placement placement, Gate gate = Gate.LootToolsSetting) =>
             new SlotEntry(index, name, true, gate, placement);
@@ -182,10 +182,10 @@ namespace CompleteTools
 
         public static readonly IReadOnlyList<LootDrop> Loot = new LootDrop[]
         {
-            new LootDrop("WoodenDestructible", "CompleteTools_WoodSledge", 0.012f),
-            new LootDrop("WorldChest", "CompleteTools_WoodSledge", 0.01f),
-            new LootDrop("SolariteChest", "CompleteTools_SolariteSledge", 0.024f),
-            new LootDrop("ReluciteChest", "CompleteTools_ReluciteSledge", 0.04f),
+            new LootDrop("WoodenDestructible", "WoodSledge", 0.012f),
+            new LootDrop("WorldChest", "WoodSledge", 0.01f),
+            new LootDrop("SolariteChest", "SolariteSledge", 0.024f),
+            new LootDrop("ReluciteChest", "ReluciteSledge", 0.04f),
         };
     }
 }

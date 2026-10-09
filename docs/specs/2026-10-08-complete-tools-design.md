@@ -301,6 +301,17 @@ a modded item's id is assigned is not traced in the handbook — open question 2
 
 - **Prefabs:** copies of the same-type neighbour with the values above, under
   `unity/CompleteTools/`.
+- **Names:** each item's `objectName` is the bare material-plus-kind name
+  (`WoodSledge`, `CopperFishingRod`, `OctarineHoe`, `GalaxiteHoe`,
+  `SolariteHoe`, `ReluciteHoe`, `SolariteShovel`, `ReluciteShovel`,
+  `ReluciteMiningPick`, `ReluciteFishingRod`, `SolariteSledge`,
+  `ReluciteSledge`), with no mod prefix. They follow vanilla's material+kind
+  pattern, as CavelingDiviningRod's bare name does. None of the twelve exists
+  in vanilla's `ObjectID` enum (checked on 1.3.0.5). If Pugstorm later adds
+  one of them, the mod's copy should be removed, and the name-based
+  re-resolution on save load then carries players' items over to the vanilla
+  one. Localisation keys, sprite sheets and fixed ids all derive from these
+  names.
 - **Sprites:** icon and held sprites per tool, recoloured from the neighbour in
   the Pixaki pipeline, sheet GUID and `internalIds` pinned.
 - **Localisation EN + DE** in the game's wording ("Relucite Pickaxe" /

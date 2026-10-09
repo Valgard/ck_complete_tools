@@ -48,21 +48,21 @@ namespace CompleteTools.Tests
         private static void CheckSlotPlanner()
         {
             var wood = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), true);
-            Check("VanillaList_WritesAllEntries", wood.Errors.Count == 0 && !wood.StationSkipped && Writes(wood) == "17:-,18:CompleteTools_WoodSledge");
+            Check("VanillaList_WritesAllEntries", wood.Errors.Count == 0 && !wood.StationSkipped && Writes(wood) == "17:-,18:WoodSledge");
             var woodOff = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), false);
             Check(
                 "SettingOff_YieldsSameIndicesWithNone",
                 woodOff.Writes.Select(w => w.Index).SequenceEqual(wood.Writes.Select(w => w.Index)) && woodOff.Writes.All(w => w.Item == null)
             );
             var vanillaSledge = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3, 4), false);
-            Check("SettingOff_KeepsUngatedItems", Writes(vanillaSledge) == "2:CompleteTools_SolariteShovel,3:CompleteTools_SolariteHoe,4:-");
+            Check("SettingOff_KeepsUngatedItems", Writes(vanillaSledge) == "2:SolariteShovel,3:SolariteHoe,4:-");
             var gal = SlotPlanner.Plan(Station("GalaxiteWorkbench"), Slots(18, 3, 4, 5), true);
-            Check("GapStation_OverwritesExistingNone", gal.Errors.Count == 0 && Writes(gal) == "3:CompleteTools_GalaxiteHoe,4:GalaxiteSledge");
+            Check("GapStation_OverwritesExistingNone", gal.Errors.Count == 0 && Writes(gal) == "3:GalaxiteHoe,4:GalaxiteSledge");
             var sol = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 4), true);
             Check(
                 "GapOccupied_SkipsThatEntryOnly",
                 !sol.StationSkipped
-                    && Writes(sol) == "2:CompleteTools_SolariteShovel,4:CompleteTools_SolariteSledge"
+                    && Writes(sol) == "2:SolariteShovel,4:SolariteSledge"
                     && sol.Errors.Count == 1
                     && sol.Errors[0].Contains("3")
                     && sol.Errors[0].Contains("Vanilla3")
@@ -95,18 +95,18 @@ namespace CompleteTools.Tests
         // Pinned: a changed value renumbers an item, and a client and server on different versions then disagree.
         private static readonly Dictionary<string, int> ExpectedIds = new Dictionary<string, int>
         {
-            ["CompleteTools_WoodSledge"] = 51229,
-            ["CompleteTools_CopperFishingRod"] = 52800,
-            ["CompleteTools_OctarineHoe"] = 55125,
-            ["CompleteTools_GalaxiteHoe"] = 56791,
-            ["CompleteTools_SolariteHoe"] = 52495,
-            ["CompleteTools_ReluciteHoe"] = 54581,
-            ["CompleteTools_SolariteShovel"] = 57918,
-            ["CompleteTools_ReluciteShovel"] = 59040,
-            ["CompleteTools_ReluciteMiningPick"] = 56966,
-            ["CompleteTools_ReluciteFishingRod"] = 50156,
-            ["CompleteTools_SolariteSledge"] = 54363,
-            ["CompleteTools_ReluciteSledge"] = 53633,
+            ["WoodSledge"] = 57218,
+            ["CopperFishingRod"] = 59331,
+            ["OctarineHoe"] = 55524,
+            ["GalaxiteHoe"] = 58438,
+            ["SolariteHoe"] = 58170,
+            ["ReluciteHoe"] = 59368,
+            ["SolariteShovel"] = 54037,
+            ["ReluciteShovel"] = 56775,
+            ["ReluciteMiningPick"] = 52045,
+            ["ReluciteFishingRod"] = 53007,
+            ["SolariteSledge"] = 58092,
+            ["ReluciteSledge"] = 56866,
         };
 
         private static void CheckFixedObjectIds()
@@ -157,10 +157,7 @@ namespace CompleteTools.Tests
         {
             var tools = ToolCatalog.NewTools;
             Check("TwelveNewTools", tools.Count == 12);
-            Check(
-                "NamesUniqueAndPrefixed",
-                tools.Select(t => t.ObjectName).Distinct().Count() == tools.Count && tools.All(t => t.ObjectName.StartsWith("CompleteTools_"))
-            );
+            Check("NamesUnique", tools.Select(t => t.ObjectName).Distinct().Count() == tools.Count);
             Check("NoDuplicateIndexPerStation", ToolCatalog.Stations.All(s => s.Entries.Select(e => e.Index).Distinct().Count() == s.Entries.Count));
             Check("IndicesFitFourWindows", AllEntries().All(e => e.Index >= 0 && e.Index < 24));
             Check(
@@ -173,8 +170,8 @@ namespace CompleteTools.Tests
                     )
             );
             Check("GateOnlyOnLootTools", AllEntries().Where(e => e.Gate == Gate.LootToolsSetting).All(e => GateIsLootTool(e.Item)));
-            var relSledge = tools.FirstOrDefault(t => t.ObjectName == "CompleteTools_ReluciteSledge");
-            var relPick = tools.FirstOrDefault(t => t.ObjectName == "CompleteTools_ReluciteMiningPick");
+            var relSledge = tools.FirstOrDefault(t => t.ObjectName == "ReluciteSledge");
+            var relPick = tools.FirstOrDefault(t => t.ObjectName == "ReluciteMiningPick");
             Check("ReluciteHammerBelowPickaxe", relSledge != null && relPick != null && relSledge.PowerMultiplier == 0.85f && relPick.PowerMultiplier == 0.89f);
             Check("ResizableAboveOneByOne", tools.All(t => (t.Size > 1) == t.Resizable));
             Check(
@@ -186,10 +183,10 @@ namespace CompleteTools.Tests
             Check(
                 "LootWeights",
                 loot.Count == 4
-                    && loot.Any(l => l.Table == "WoodenDestructible" && l.ObjectName == "CompleteTools_WoodSledge" && l.Weight == 0.012f)
-                    && loot.Any(l => l.Table == "WorldChest" && l.ObjectName == "CompleteTools_WoodSledge" && l.Weight == 0.01f)
-                    && loot.Any(l => l.Table == "SolariteChest" && l.ObjectName == "CompleteTools_SolariteSledge" && l.Weight == 0.024f)
-                    && loot.Any(l => l.Table == "ReluciteChest" && l.ObjectName == "CompleteTools_ReluciteSledge" && l.Weight == 0.04f)
+                    && loot.Any(l => l.Table == "WoodenDestructible" && l.ObjectName == "WoodSledge" && l.Weight == 0.012f)
+                    && loot.Any(l => l.Table == "WorldChest" && l.ObjectName == "WoodSledge" && l.Weight == 0.01f)
+                    && loot.Any(l => l.Table == "SolariteChest" && l.ObjectName == "SolariteSledge" && l.Weight == 0.024f)
+                    && loot.Any(l => l.Table == "ReluciteChest" && l.ObjectName == "ReluciteSledge" && l.Weight == 0.04f)
             );
             CheckSlotPlanner();
             CheckFixedObjectIds();
