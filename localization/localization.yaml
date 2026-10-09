@@ -60,6 +60,22 @@ Items:
     hint: "Tooltip body - one line."
     en: "A hoe forged from Relucite. Covers an area of up to 9x9 tiles."
     de: "Eine aus Reluzit geschmiedete Hacke. Deckt eine Fläche von bis zu 9x9 Fliesen ab."
+  SolariteShovel:
+    hint: "Item name - shovel of the Solarite tier, in the game's wording."
+    en: "Solarite Shovel"
+    de: "Solarit-Schaufel"
+  SolariteShovelDesc:
+    hint: "Tooltip body - one line."
+    en: "A superior shovel, unrivalled at digging up ground. Covers an area of up to 4x4 tiles."
+    de: "Eine überragende Schaufel. Eignet sich unvergleichlich gut, um Böden zu entfernen. Deckt eine Fläche von bis zu 4x4 Fliesen ab."
+  ReluciteShovel:
+    hint: "Item name - shovel of the Relucite tier, in the game's wording."
+    en: "Relucite Shovel"
+    de: "Reluzit-Schaufel"
+  ReluciteShovelDesc:
+    hint: "Tooltip body - one line."
+    en: "A shovel forged from Relucite, unrivalled at digging up ground. Covers an area of up to 5x5 tiles."
+    de: "Eine aus Reluzit geschmiedete Schaufel. Eignet sich unvergleichlich gut, um Böden zu entfernen. Deckt eine Fläche von bis zu 5x5 Fliesen ab."
   ReluciteMiningPick:
     hint: "Item name - pickaxe of the Relucite tier, in the game's wording."
     en: "Relucite Pickaxe"
