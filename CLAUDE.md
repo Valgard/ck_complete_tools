@@ -94,7 +94,8 @@ only `TryAdd`s. The fixed address stays as a second line. Consequences:
   echo the seed whatever the conversion did. `ObjectProperties` is assigned only
   after the conversion (1.3.0.5: `Pug.Other:2560`), and its `"name"` entries sit
   at the index the converter used. `ObjectIdVerifier` uses it, which makes its
-  `ObjectID <name> = <id>` line evidence rather than an echo.
+  `ObjectID <name> = <id>` line evidence rather than an echo: the line is logged
+  only for an id the converted database confirms.
 
 ### Recipe ingredients must be in the lookup too
 
@@ -115,9 +116,10 @@ Caveling Divining Rod fills the first placeholder or appends at the Iron
 Workbench in its own `Init`, and the loader's `Init` order between two
 independent mods is not ours to choose. If the rod came second it landed inside
 our window. The loader calls every mod's `Init` before any mod's `Update` in the
-same frame (`PugMod.Loader:1216-1217`), and the conversion follows later, on the
-client at world entry and on a dedicated server from `SceneHandler`. So the first
-`Update` sees every foreign entry and is still early enough.
+same frame (`PugMod.Loader:1216-1217`), and the world conversion follows later,
+on the client at world entry and on a dedicated server from `SceneHandler` (a
+startup conversion has already run by then). So the first `Update` sees every
+foreign entry and is still early enough.
 
 Residual, rod-side: switching the rod off live removes its entry with
 `RemoveAll`, shifting our Iron window until a restart. The fix belongs in the

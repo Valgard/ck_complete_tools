@@ -14,7 +14,7 @@ Core Keeper's five core tools skip materials: there is no Relucite Pickaxe, no C
 [*][b]Sledge hammers:[/b] Wood, Solarite, Relucite
 [/list]
 
-Each is crafted at the workbench of its material (the Relucite tools at the Relucite Smithing Table), with the handle material of its tier. Levels, power, durability and swing follow the vanilla tools of the same kind. The new hammers are loot like their vanilla siblings: the Wood Sledge Hammer from wooden crates and world chests, the Solarite and Relucite ones from chests of their tier.
+The shovels, hoes, pickaxe and rods are crafted at the workbench of their material (the Relucite tools at the Relucite Smithing Table), with the handle material of its tier. Levels, power, durability and swing follow the vanilla tools of the same kind. The three new hammers are loot like their vanilla siblings, and craftable only with the setting below switched on: the Wood Sledge Hammer from wooden crates and world chests, the Solarite and Relucite ones from chests of their tier.
 
 [h2]Optional: loot-only tools craftable[/h2]
 
@@ -22,7 +22,7 @@ One setting under Options → Mod settings, [b]off by default[/b]. Switched on, 
 
 [list]
 [*]It needs a [b]restart[/b] to take effect.
-[*]It is [b]per player[/b]: every player's game reads their own setting. In single-player and when you host, it does exactly what it says. [b]A dedicated server cannot enforce it[/b] — the server checks a craft's materials, not what a workbench offers, so a player who has it on can craft hammers on a server that has it off.
+[*]It is [b]per player[/b]: every player's game reads their own setting. In single-player it does exactly what it says. [b]In multiplayer — hosted or dedicated — the host cannot enforce it[/b]: the server checks a craft's materials, not what a workbench offers, so a guest who has it on can craft hammers in a world whose host has it off.
 [/list]
 
 [h2]Two changes to vanilla items[/h2]

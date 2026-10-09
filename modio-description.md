@@ -18,11 +18,13 @@ hands out as loot.
   Breaker's Reach without other gear
 - **Sledge hammers:** Wood, Solarite, Relucite
 
-Each is crafted at the workbench of its material (the Relucite tools at the
-Relucite Smithing Table), with the handle material of its tier. Levels, power,
-durability and swing follow the vanilla tools of the same kind. The new hammers
-are loot like their vanilla siblings: the Wood Sledge Hammer from wooden crates
-and world chests, the Solarite and Relucite ones from chests of their tier.
+The shovels, hoes, pickaxe and rods are crafted at the workbench of their
+material (the Relucite tools at the Relucite Smithing Table), with the handle
+material of its tier. Levels, power, durability and swing follow the vanilla
+tools of the same kind. The three new hammers are loot like their vanilla
+siblings, and craftable only with the setting below switched on: the Wood Sledge
+Hammer from wooden crates and world chests, the Solarite and Relucite ones from
+chests of their tier.
 
 ## Optional: loot-only tools craftable
 
@@ -32,10 +34,10 @@ Hand Drill to their workbenches.
 
 - It needs a **restart** to take effect.
 - It is **per player**: every player's game reads their own setting. In
-  single-player and when you host, it does exactly what it says. **A dedicated
-  server cannot enforce it** — the server checks a craft's materials, not what a
-  workbench offers, so a player who has it on can craft hammers on a server that
-  has it off.
+  single-player it does exactly what it says. **In multiplayer — hosted or
+  dedicated — the host cannot enforce it**: the server checks a craft's
+  materials, not what a workbench offers, so a guest who has it on can craft
+  hammers in a world whose host has it off.
 
 ## Two changes to vanilla items
 

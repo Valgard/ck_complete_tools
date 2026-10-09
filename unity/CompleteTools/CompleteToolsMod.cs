@@ -81,9 +81,10 @@ namespace CompleteTools
                     // Not in Init: another mod's Init may still fill a placeholder or append to the same
                     // station list (caveling-divining-rod does at the Iron Workbench), and the loader's Init
                     // order is not ours to choose. It calls every mod's Init before any mod's Update in the
-                    // same frame (PugMod.Loader:1216-1217), so the first Update sees all of them. Conversion
-                    // follows later: StartEcs on world entry on a client, from SceneHandler on a dedicated
-                    // server (DedicatedServer Pug.Other:378883, :378888).
+                    // same frame (PugMod.Loader:1216-1217), so the first Update sees all of them. The world
+                    // conversion follows later (StartEcs on world entry on a client, from SceneHandler on a
+                    // dedicated server, DedicatedServer Pug.Other:378883, :378888); a startup conversion
+                    // (ECSManager.Init) has already run by then, which is why the PostConvert prefix is idempotent.
                     WorkbenchInjector.ApplyAll(Settings.LootToolsCraftable);
                 }
 

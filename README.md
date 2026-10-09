@@ -53,10 +53,11 @@ The three dependencies are installed with it.
 
 ## The setting and multiplayer
 
-The setting is per player: each game reads its own. In single-player and when
-you host, it does exactly what it says. A dedicated server cannot forbid it — the
-server checks a craft's materials, not what the workbench offers, so a player
-with the setting on can craft hammers on a server that has it off.
+The setting is per player: each game reads its own. In single-player it does
+exactly what it says. In multiplayer, hosted or dedicated, the host cannot
+forbid it — the server checks a craft's materials, not what the workbench
+offers, so a guest with the setting on can craft hammers in a world whose host
+has it off.
 
 Everything else works on dedicated servers. The mod must be installed on both
 sides. Every new item has a fixed ID, so client and server always agree on what

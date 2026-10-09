@@ -68,11 +68,11 @@ A healthy session prints exactly these, in this order:
    (`n / m`. With the setting off a station whose only additions are loot tools
    writes nothing, and the Galaxite and Solarite counts include the empty slot
    written in place of the hammer.)
-4. At the first world entry, once per process: `GalaxiteSledge: recipe gains 20
+4. At startup, once per process: `GalaxiteSledge: recipe gains 20
    CoralPlank` and `GalaxiteShovel: size 3x3 -> 4x4`.
 5. After the object database has been converted, once per process, twelve
-   `ObjectID <name> = <id>` lines. Each id is checked against the converted
-   database before it is printed, so the line is evidence, not an echo. The ids
+   `ObjectID <name> = <id>` lines. A line is printed only for an id the converted
+   database confirms, so a missing line (with its error) is the failure signal. The ids
    are fixed:
 
    | Name | id | Name | id |
@@ -238,8 +238,8 @@ Install the build, then start the local server with `utils/server.sh start`
 (it relinks the installed mods first); join it with the client.
 
 1. Compare the twelve `ObjectID <name> = <id>` lines in the client's
-   `Player.log` with those in the server log. Expected: identical, and equal to
-   the fixed ids.
+   `Player.log` with those in the server log. Expected: identical, equal to
+   the fixed ids, and no `[CompleteTools]` error line on either side.
 2. Server setting on, client setting on: craft each of the twelve new tools.
    Expected: each arrives as that tool and stays. A wrong id shows as materials
    that vanish for a moment and come back — the server refused the craft.

@@ -13,9 +13,10 @@ First release: every core tool in every material, from Wood to Relucite.
 
 - **Twelve new tools.** Solarite and Relucite Shovel; Octarine, Galaxite,
   Solarite and Relucite Hoe; Relucite Pickaxe; Copper and Relucite Fishing Rod;
-  Wood, Solarite and Relucite Sledge Hammer. Each is crafted at the workbench of
-  its material, the Relucite ones at the Relucite Smithing Table, and follows the
-  vanilla tools of the same kind. Hoes reach up to 9×9, shovels up to 5×5.
+  Wood, Solarite and Relucite Sledge Hammer. All but the hammers are crafted at
+  the workbench of their material, the Relucite ones at the Relucite Smithing
+  Table; the hammers are craftable only with the loot-tool setting on. Each
+  follows the vanilla tools of the same kind. Hoes reach up to 9×9, shovels up to 5×5.
 - **The new hammers drop as loot**: the Wood Sledge Hammer from wooden crates and
   world chests, the Solarite and Relucite ones from chests of their tier.
 - **Setting "Loot-only tools craftable"** under Options → Mod settings, off by
