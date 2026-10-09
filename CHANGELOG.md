@@ -1,7 +1,32 @@
 # Changelog
 
-All notable changes to this mod are documented here.
+All notable changes to this mod are documented in this file. The format is
+loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) —
+entries describe what shipped per release, not every commit. The topmost
+`## [x.y.z]` entry is the current published version.
 
-## [0.1.0] - Unreleased
+## [1.0.0]
 
-- Initial scaffold.
+First release: every core tool in every material, from Wood to Relucite.
+
+### Added
+
+- **Twelve new tools.** Solarite and Relucite Shovel; Octarine, Galaxite,
+  Solarite and Relucite Hoe; Relucite Pickaxe; Copper and Relucite Fishing Rod;
+  Wood, Solarite and Relucite Sledge Hammer. Each is crafted at the workbench of
+  its material, the Relucite ones at the Relucite Smithing Table, and follows the
+  vanilla tools of the same kind. Hoes reach up to 9×9, shovels up to 5×5.
+- **The new hammers drop as loot**: the Wood Sledge Hammer from wooden crates and
+  world chests, the Solarite and Relucite ones from chests of their tier.
+- **Setting "Loot-only tools craftable"** under Options → Mod settings, off by
+  default. Adds all nine sledge hammers, the Garden Trowel, the Hand Drill and the
+  Scarlet Hand Drill to their workbenches after a restart. It is per player; a
+  dedicated server cannot enforce it.
+- **English and German** texts.
+
+### Changed
+
+- **Galaxite Sledge Hammer:** its recipe also takes 20 Coral Wood Plank, like the
+  handle of every other hammer.
+- **Galaxite Shovel:** reaches 4×4 instead of 3×3. Its in-game description still
+  says 3x3.
