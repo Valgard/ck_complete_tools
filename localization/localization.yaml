@@ -36,6 +36,14 @@ Items:
     hint: "Tooltip body - one line."
     en: "A crude weapon for smashing foes and walls."
     de: "Eine primitive Waffe, um Widersacher zu erschlagen und Wände zu zertrümmern."
+  CopperFishingRod:
+    hint: "Item name - fishing rod of the Copper tier, in the game's wording."
+    en: "Copper Fishing Rod"
+    de: "Kupfer-Angel"
+  CopperFishingRodDesc:
+    hint: "Tooltip body - one line."
+    en: "A sturdy tool for pulling up fish."
+    de: "Ein robustes Werkzeug, um Fische an Land zu ziehen."
   OctarineHoe:
     hint: "Item name - hoe of the Octarine tier, in the game's wording."
     en: "Octarine Hoe"
@@ -92,6 +100,14 @@ Items:
     hint: "Tooltip body - one line."
     en: "A pickaxe forged from Relucite. Cuts through the walls of Breaker's Reach."
     de: "Eine aus Reluzit geschmiedete Spitzhacke. Durchschlägt die Wände der Brecherweite."
+  ReluciteFishingRod:
+    hint: "Item name - fishing rod of the Relucite tier, in the game's wording."
+    en: "Relucite Fishing Rod"
+    de: "Reluzit-Angel"
+  ReluciteFishingRodDesc:
+    hint: "Tooltip body - one line."
+    en: "A fishing rod forged from Relucite. Strong enough for the waters of Breaker's Reach."
+    de: "Eine aus Reluzit geschmiedete Angel. Stark genug für die Gewässer der Brecherweite."
   SolariteSledge:
     hint: "Item name - sledge hammer of the Solarite tier, in the game's wording."
     en: "Solarite Sledge Hammer"
