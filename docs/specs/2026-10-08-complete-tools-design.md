@@ -82,9 +82,11 @@ identical across all vanilla tiers.
 
 ## Game values of the new tools
 
-Rules: tool-type traits (swing, reach, power multiplier, damage multiplier)
-come from the vanilla neighbour of the same type; tier traits (light, own
-sounds, repair cost) from the vanilla neighbour of the same material. Four power
+Rules: tool-type traits (swing, reach, power multiplier, damage multiplier,
+attack sounds) come from the vanilla neighbour of the same type; tier traits
+(light, repair cost) from the vanilla neighbour of the same material. Sounds
+are not a material trait: no vanilla shovel or hoe has its own sound, every
+sledge shares one, and the Solarite items each have different ones. Four power
 multipliers deliberately depart from that neighbour, each because of a
 threshold explained below: Copper Fishing Rod ×0.8, Solarite Sledge Hammer
 ×0.7, Relucite Sledge Hammer ×0.85, Relucite Pickaxe ×0.89. Every tool with a
