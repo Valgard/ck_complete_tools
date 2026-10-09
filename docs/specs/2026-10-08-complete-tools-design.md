@@ -260,7 +260,7 @@ hammers, the Garden Trowel and both Hand Drills. Off by default.
 | `Settings` | the toggle via MSM v1 | `EarlyInit` |
 | `ItemRegistration` | one runtime `EntityAuthoringDataBlock` per new prefab, as `caveling-divining-rod` does | `EarlyInit` |
 | `VanillaTweaks` | Galaxite hammer recipe, Galaxite shovel size, on the authoring data | before conversion |
-| `WorkbenchInjector` | applies `SlotPlanner` to each station's `CraftingAuthoring.canCraftObjects` (1.3 path via `GetDataBlocks<EntityAuthoringDataBlock>`) | `Init` |
+| `WorkbenchInjector` | applies `SlotPlanner` to each station's `CraftingAuthoring.canCraftObjects` (1.3 path via `GetDataBlocks<EntityAuthoringDataBlock>`) | first `Update`, once — after every mod's `Init`, so a foreign mod's injection is already in place; still before conversion |
 | `LootRegistration` | the four drops via CoreLib | `EarlyInit` |
 | `WindowTitlePatch` | Harmony postfix on `CraftingBuilding.GetCraftingUISettings`, returning a copy with `tools` appended for our stations | runtime, display only |
 
