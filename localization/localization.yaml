@@ -28,6 +28,14 @@ CompleteTools-Config:
 # Item names and tooltip bodies, looked up as Items/<objectName> and Items/<objectName>Desc.
 # Names follow the game's own wording for the vanilla tools of each kind.
 Items:
+  WoodSledge:
+    hint: "Item name - sledge hammer of the Wood tier, in the game's wording."
+    en: "Wood Sledge Hammer"
+    de: "Holz-Hammer"
+  WoodSledgeDesc:
+    hint: "Tooltip body - one line."
+    en: "A crude weapon for smashing foes and walls."
+    de: "Eine primitive Waffe, um Widersacher zu erschlagen und Wände zu zertrümmern."
   OctarineHoe:
     hint: "Item name - hoe of the Octarine tier, in the game's wording."
     en: "Octarine Hoe"
@@ -84,3 +92,19 @@ Items:
     hint: "Tooltip body - one line."
     en: "A pickaxe forged from Relucite. Cuts through the walls of Breaker's Reach."
     de: "Eine aus Reluzit geschmiedete Spitzhacke. Durchschlägt die Wände der Brecherweite."
+  SolariteSledge:
+    hint: "Item name - sledge hammer of the Solarite tier, in the game's wording."
+    en: "Solarite Sledge Hammer"
+    de: "Solarit-Hammer"
+  SolariteSledgeDesc:
+    hint: "Tooltip body - one line."
+    en: "A superior weapon for smashing foes and walls."
+    de: "Eine überragende Waffe, um Widersacher zu erschlagen und Wände zu zertrümmern."
+  ReluciteSledge:
+    hint: "Item name - sledge hammer of the Relucite tier, in the game's wording."
+    en: "Relucite Sledge Hammer"
+    de: "Reluzit-Hammer"
+  ReluciteSledgeDesc:
+    hint: "Tooltip body - one line."
+    en: "A hammer forged from Relucite, for smashing foes and walls."
+    de: "Ein aus Reluzit geschmiedeter Hammer, um Widersacher zu erschlagen und Wände zu zertrümmern."
