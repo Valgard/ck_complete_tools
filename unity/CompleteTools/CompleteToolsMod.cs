@@ -13,6 +13,8 @@ namespace CompleteTools
     /// </summary>
     public sealed class CompleteToolsMod : IMod
     {
+        private bool stationsInjected;
+
         // Every body is wrapped: the loader reports only the first exception any mod throws.
         public void EarlyInit()
         {
@@ -37,7 +39,6 @@ namespace CompleteTools
         {
             try
             {
-                WorkbenchInjector.ApplyAll(Settings.LootToolsCraftable);
                 Debug.Log("[CompleteTools] Mod initialized.");
             }
             catch (Exception e)
@@ -68,6 +69,17 @@ namespace CompleteTools
         {
             try
             {
+                if (!stationsInjected)
+                {
+                    stationsInjected = true;
+                    // Not in Init: another mod's Init may still fill a placeholder or append to the same
+                    // station list (caveling-divining-rod does at the Iron Workbench), and the loader's Init
+                    // order is not ours to choose. It calls every mod's Init before any mod's Update in the
+                    // same frame (PugMod.Loader:1216-1217), so the first Update sees all of them, and a
+                    // conversion only follows at world entry.
+                    WorkbenchInjector.ApplyAll(Settings.LootToolsCraftable);
+                }
+
                 // Modded ObjectIDs must match between client and server (crafting sends the ObjectID).
                 ObjectIdVerifier.Poll();
             }

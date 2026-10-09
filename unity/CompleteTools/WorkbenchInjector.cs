@@ -6,7 +6,8 @@ namespace CompleteTools
 {
     /// <summary>
     /// Applies <see cref="SlotPlanner"/> to each station's <c>CraftingAuthoring.canCraftObjects</c>.
-    /// Call from <c>IMod.Init</c>, after the data blocks have loaded and before conversion.
+    /// Call once after every mod's <c>IMod.Init</c> and before conversion: from the first
+    /// <c>IMod.Update</c>, see <see cref="CompleteToolsMod"/>.
     /// </summary>
     public static class WorkbenchInjector
     {
@@ -14,10 +15,6 @@ namespace CompleteTools
         {
             foreach (var plan in ToolCatalog.Stations)
             {
-                // Tracer bullet: only the Relucite Smithing Table for now. Task 9 removes this filter.
-                if (plan.Station != "VoidAltarWorkbench")
-                    continue;
-
                 try
                 {
                     Apply(plan, lootToolsOn);

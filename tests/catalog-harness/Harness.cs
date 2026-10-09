@@ -72,6 +72,24 @@ namespace CompleteTools.Tests
                 "LongerList_AppendsAfterForeignEntries",
                 longer.Errors.Count == 0 && Writes(longer) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
             );
+            // caveling-divining-rod's InjectCraftableObject: first placeholder, else append. The vanilla Iron list has
+            // no placeholder, so the rod lands at 18; ours runs after every mod's Init and must open window 5.
+            var iron = Slots(18);
+            int free = iron.FindIndex(s => s.IsPlaceholder);
+            var rod = new SlotState(false, "CavelingDiviningRod");
+            if (free > -1)
+                iron[free] = rod;
+            else
+                iron.Add(rod);
+            var withRod = SlotPlanner.Plan(Station("IronWorkBench"), iron, true);
+            var withRodOff = SlotPlanner.Plan(Station("IronWorkBench"), iron, false);
+            Check(
+                "DiviningRodFirst_KeepsItsOwnWindow",
+                iron.IndexOf(rod) == 18
+                    && withRod.Errors.Count == 0
+                    && Writes(withRod) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
+                    && withRodOff.Writes.All(w => w.Item == null)
+            );
             var shorter = SlotPlanner.Plan(Station("IronWorkBench"), Slots(17), true);
             Check("ShorterList_StillAlignsWindow", shorter.Errors.Count == 0 && Writes(shorter) == "17:-,18:IronSledge,19:StoneSeeder");
             var sixth = SlotPlanner.Plan(Station("CopperWorkbench"), Slots(30), true);
