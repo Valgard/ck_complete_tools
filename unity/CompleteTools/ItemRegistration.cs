@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CoreLib;
 using CoreLib.Submodule.Entity;
+using CoreLib.Submodule.EquipmentSlot;
 using PugMod;
 using UnityEngine;
 
@@ -28,6 +29,10 @@ namespace CompleteTools
         public static void RegisterAll(LoadedMod mod)
         {
             CoreLibMod.LoadSubmodule(typeof(EntityModule));
+
+            // ModToolSizeAuthoring (the hoes' and shovels' tile size) is applied by this module's
+            // ObjectAuthoringToObjectInfo postfix; without it every new tool works on 1x1.
+            CoreLibMod.LoadSubmodule(typeof(EquipmentSlotModule));
 
             if (mod == null || mod.Assets == null)
             {

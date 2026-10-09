@@ -26,7 +26,40 @@ CompleteTools-Config:
     de: "Beute-Werkzeuge herstellbar"
 
 # Item names and tooltip bodies, looked up as Items/<objectName> and Items/<objectName>Desc.
+# Names follow the game's own wording for the vanilla tools of each kind.
 Items:
+  OctarineHoe:
+    hint: "Item name - hoe of the Octarine tier, in the game's wording."
+    en: "Octarine Hoe"
+    de: "Oktarin-Hacke"
+  OctarineHoeDesc:
+    hint: "Tooltip body - one line."
+    en: "An extraordinary tool to prepare ground for farming. Covers an area of up to 6x6 tiles."
+    de: "Ein außergewöhnliches Werkzeug, um Böden für den Anbau vorzubereiten. Deckt eine Fläche von bis zu 6x6 Fliesen ab."
+  GalaxiteHoe:
+    hint: "Item name - hoe of the Galaxite tier, in the game's wording."
+    en: "Galaxite Hoe"
+    de: "Galaxit-Hacke"
+  GalaxiteHoeDesc:
+    hint: "Tooltip body - one line."
+    en: "An otherworldly tool to prepare ground for farming. Covers an area of up to 7x7 tiles."
+    de: "Ein außerweltliches Werkzeug, um Böden für den Anbau vorzubereiten. Deckt eine Fläche von bis zu 7x7 Fliesen ab."
+  SolariteHoe:
+    hint: "Item name - hoe of the Solarite tier, in the game's wording."
+    en: "Solarite Hoe"
+    de: "Solarit-Hacke"
+  SolariteHoeDesc:
+    hint: "Tooltip body - one line."
+    en: "A superior tool to prepare ground for farming. Covers an area of up to 8x8 tiles."
+    de: "Ein überragendes Werkzeug, um Böden für den Anbau vorzubereiten. Deckt eine Fläche von bis zu 8x8 Fliesen ab."
+  ReluciteHoe:
+    hint: "Item name - hoe of the Relucite tier, in the game's wording."
+    en: "Relucite Hoe"
+    de: "Reluzit-Hacke"
+  ReluciteHoeDesc:
+    hint: "Tooltip body - one line."
+    en: "A hoe forged from Relucite. Covers an area of up to 9x9 tiles."
+    de: "Eine aus Reluzit geschmiedete Hacke. Deckt eine Fläche von bis zu 9x9 Fliesen ab."
   ReluciteMiningPick:
     hint: "Item name - pickaxe of the Relucite tier, in the game's wording."
     en: "Relucite Pickaxe"
