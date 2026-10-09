@@ -54,7 +54,7 @@ MonoBehaviour:
   objectName: ReluciteMiningPick
   initialAmount: 800
   variation: 0
-  variationIsDynamic: 0
+  variationIsDynamic: 1
   variationToToggleTo: 0
   objectType: 603
   tags: 1900000022000000
