@@ -98,6 +98,9 @@ namespace CompleteTools.Tests
                     && sol.Errors[0].Contains("3")
                     && sol.Errors[0].Contains("Vanilla3")
             );
+            // Gated off, the sledge slot is not written, so another mod holding it is not an error.
+            var solOff = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3), false);
+            Check("GapOccupied_GatedOffIsSilent", solOff.Errors.Count == 0 && Writes(solOff) == "2:SolariteShovel,3:SolariteHoe");
             var longer = SlotPlanner.Plan(Station("IronWorkBench"), Slots(19), true);
             Check(
                 "LongerList_AppendsAfterForeignEntries",

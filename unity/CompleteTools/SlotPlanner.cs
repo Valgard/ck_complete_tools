@@ -84,6 +84,10 @@ namespace CompleteTools
                     if (entry.Index >= current.Count)
                         errors.Add(plan.Station + ": slot " + entry.Index + " does not exist, the list has " + current.Count + " entries");
                     else if (!current[entry.Index].IsPlaceholder)
+                    {
+                        // Gated off: nothing would be written here anyway, so another mod's item in the slot is no error.
+                        if (entry.Item != null && item == null)
+                            continue;
                         errors.Add(
                             plan.Station
                                 + ": slot "
@@ -93,6 +97,7 @@ namespace CompleteTools
                                 + ", skipping "
                                 + (entry.Item ?? "padding")
                         );
+                    }
                     else
                         writes.Add(new SlotWrite(entry.Index, item, entry.IsVanilla));
                     continue;
