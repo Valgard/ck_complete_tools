@@ -49,10 +49,41 @@ namespace CompleteTools.Tests
         {
             var wood = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), true);
             Check("VanillaList_WritesAllEntries", wood.Errors.Count == 0 && !wood.StationSkipped && Writes(wood) == "17:-,18:WoodSledge");
-            var woodOff = SlotPlanner.Plan(Station("WoodenWorkBench"), Slots(17), false);
+            // The setting never moves an item: every write with it off is also a write with it on, at the same index.
+            bool itemsStay = true;
+            foreach (var s in ToolCatalog.Stations)
+            {
+                for (int n = 8; n <= 29; n++)
+                {
+                    var on = SlotPlanner.Plan(s, Slots(n, 2, 3, 4, 5), true).Writes.ToDictionary(w => w.Index);
+                    foreach (var w in SlotPlanner.Plan(s, Slots(n, 2, 3, 4, 5), false).Writes)
+                    {
+                        if (!on.TryGetValue(w.Index, out var match) || (w.Item != null && w.Item != match.Item))
+                            itemsStay = false;
+                    }
+                }
+            }
+            Check("SettingOff_ItemsKeepTheirIndices", itemsStay);
+            // A window of placeholders shows as an empty window in game, so nothing gated-off may extend the list.
             Check(
-                "SettingOff_YieldsSameIndicesWithNone",
-                woodOff.Writes.Select(w => w.Index).SequenceEqual(wood.Writes.Select(w => w.Index)) && woodOff.Writes.All(w => w.Item == null)
+                "SettingOff_NoWriteBeyondVanillaLength",
+                new[] { "WoodenWorkBench", "TinWorkbench", "IronWorkBench", "ScarletWorkBench" }.All(n =>
+                    SlotPlanner.Plan(Station(n), Slots(Station(n).ExpectedLength), false).Writes.Count == 0
+                )
+            );
+            Check(
+                "SettingOff_KeepsWindowItem",
+                Writes(SlotPlanner.Plan(Station("CopperWorkbench"), Slots(18), false)) == "18:CopperFishingRod"
+                    && Writes(SlotPlanner.Plan(Station("OctarineWorkbench"), Slots(18), false)) == "18:OctarineHoe"
+                    && Writes(SlotPlanner.Plan(Station("VoidAltarWorkbench"), Slots(8), false))
+                        == "8:-,9:-,10:-,11:-,12:ReluciteMiningPick,13:ReluciteShovel,14:ReluciteHoe,15:ReluciteFishingRod"
+            );
+            Check(
+                "SettingOn_WritesEveryWindowEntry",
+                Writes(SlotPlanner.Plan(Station("TinWorkbench"), Slots(18), true)) == "18:TinSledge,19:DrillTool"
+                    && Writes(SlotPlanner.Plan(Station("CopperWorkbench"), Slots(18), true)) == "18:CopperFishingRod,19:CopperSledge"
+                    && Writes(SlotPlanner.Plan(Station("VoidAltarWorkbench"), Slots(8), true))
+                        == "8:-,9:-,10:-,11:-,12:ReluciteMiningPick,13:ReluciteShovel,14:ReluciteHoe,15:ReluciteFishingRod,16:ReluciteSledge"
             );
             var vanillaSledge = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3, 4), false);
             Check("SettingOff_KeepsUngatedItems", Writes(vanillaSledge) == "2:SolariteShovel,3:SolariteHoe,4:-");
@@ -88,7 +119,7 @@ namespace CompleteTools.Tests
                 iron.IndexOf(rod) == 18
                     && withRod.Errors.Count == 0
                     && Writes(withRod) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
-                    && withRodOff.Writes.All(w => w.Item == null)
+                    && withRodOff.Writes.Count == 0
             );
             var shorter = SlotPlanner.Plan(Station("IronWorkBench"), Slots(17), true);
             Check("ShorterList_StillAlignsWindow", shorter.Errors.Count == 0 && Writes(shorter) == "17:-,18:IronSledge,19:StoneSeeder");

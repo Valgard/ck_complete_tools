@@ -178,8 +178,9 @@ cannot produce a wrong item, and the station list governs only what a player
 **sees**.
 
 Rules: the setting changes what a slot holds, never where it is — with the
-setting off a `[S]` slot holds `ObjectID.None`, which keeps both layouts
-identical and lets one table describe them; tools go into gaps in the first
+setting off a `[S]` slot holds `ObjectID.None` (or, at the end of the list, is
+left out), which keeps every item's index identical in both layouts and lets one
+table describe them; tools go into gaps in the first
 window or into a window of their own, never between stations or building
 parts; indices count within the station's own list (the metal workbenches show
 each lower workbench's list as a category of its own,
@@ -211,9 +212,14 @@ Two kinds of entry, placed differently:
 | Solarite | 18 | 2: Solarite Shovel · 3: Solarite Hoe · 4: Solarite Sledge Hammer `[S]` (existing gaps) | 1 |
 | Relucite Smithing Table | 8 | 8–11: `None` (padding) · 12–16: Pickaxe, Shovel, Hoe, Fishing Rod, Sledge Hammer `[S]` | 3 |
 
-- A window whose six slots are all `None` is skipped (`Pug.Other:339027`), so
-  with the setting off the Wood, Tin, Iron and Scarlet workbenches look exactly
-  like vanilla.
+- A window whose six slots are all `None` is **not** skipped in game: with the
+  pool extender installed it shows as an empty window (measured 2026-10-09,
+  although vanilla's `SimpleCraftingBuilding` checks for one, `Pug.Other:339027`;
+  which code draws it is not traced).
+  So `None` entries past the list's end and past the last written item are not
+  written at all: with the setting off the Wood, Tin, Iron and Scarlet
+  workbenches keep their vanilla length and look exactly like vanilla, and a
+  trailing `[S]` slot elsewhere is simply absent. No item moves.
 - Every added window gets the title term `tools` — a missing title logs a
   warning every frame (`Pug.Other:370826`, `:370859`).
 - At most four windows per station; vanilla has three, so the mod depends on

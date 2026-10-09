@@ -112,6 +112,17 @@ namespace CompleteTools
                 writes.Add(new SlotWrite(boundary + (entry.Index - firstItem), item, entry.IsVanilla));
             }
 
+            // A window of placeholders still shows as an empty window in game (setting off: Wood, Tin, Iron,
+            // Scarlet), so placeholders past the list's current end and past the last written item are
+            // dropped. Items keep their indices; only trailing padding goes.
+            int keepUpTo = current.Count - 1;
+            foreach (var write in writes)
+            {
+                if (write.Item != null && write.Index > keepUpTo)
+                    keepUpTo = write.Index;
+            }
+            writes.RemoveAll(w => w.Item == null && w.Index > keepUpTo);
+
             int last = -1;
             foreach (var write in writes)
             {
