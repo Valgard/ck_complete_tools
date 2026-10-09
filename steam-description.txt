@@ -1,8 +1,62 @@
-[b]Complete Tools[/b]
+[h1]Complete Tools[/h1]
 
-Every tool in every material, from Wood to Relucite – and loot-only tools craftable if you want.
+[b]Every tool in every material, from Wood to Relucite.[/b]
 
-[h2]Features[/h2]
+Core Keeper's five core tools skip materials: there is no Relucite Pickaxe, no Copper Fishing Rod, no hoe beyond Scarlet, and the sledge hammers only come from loot. Complete Tools fills every gap with twelve new tools that match their vanilla neighbours, and — if you want — lets you craft the tools the game only hands out as loot.
+
+[h2]New tools[/h2]
+
 [list]
-[*] Describe what the mod does.
+[*][b]Shovels:[/b] Solarite, Relucite — up to 4×4 and 5×5
+[*][b]Hoes:[/b] Octarine, Galaxite, Solarite, Relucite — up to 6×6, 7×7, 8×8 and 9×9; the Galaxite Hoe glows like the other Galaxite tools
+[*][b]Pickaxe:[/b] Relucite — breaks the common walls of Breaker's Reach
+[*][b]Fishing rods:[/b] Copper, Relucite — the Relucite rod reaches the waters of Breaker's Reach without other gear
+[*][b]Sledge hammers:[/b] Wood, Solarite, Relucite
 [/list]
+
+Each is crafted at the workbench of its material (the Relucite tools at the Relucite Smithing Table), with the handle material of its tier. Levels, power, durability and swing follow the vanilla tools of the same kind. The new hammers are loot like their vanilla siblings: the Wood Sledge Hammer from wooden crates and world chests, the Solarite and Relucite ones from chests of their tier.
+
+[h2]Optional: loot-only tools craftable[/h2]
+
+One setting under Options → Mod settings, [b]off by default[/b]. Switched on, it adds all nine sledge hammers, the Garden Trowel, the Hand Drill and the Scarlet Hand Drill to their workbenches.
+
+[list]
+[*]It needs a [b]restart[/b] to take effect.
+[*]It is [b]per player[/b]: every player's game reads their own setting. In single-player and when you host, it does exactly what it says. [b]A dedicated server cannot enforce it[/b] — the server checks a craft's materials, not what a workbench offers, so a player who has it on can craft hammers on a server that has it off.
+[/list]
+
+[h2]Two changes to vanilla items[/h2]
+
+[list]
+[*][b]Galaxite Sledge Hammer:[/b] its recipe now also takes 20 Coral Wood Plank — every other hammer has a handle. Sell value and salvage follow the recipe.
+[*][b]Galaxite Shovel:[/b] reaches 4×4 instead of 3×3, so shovel sizes grow steadily with the tier. Its in-game description still says 3x3; the size is 4×4 all the same.
+[/list]
+
+Both are undone when you remove the mod.
+
+[h2]Multiplayer[/h2]
+
+Works on dedicated servers; install it on the server and on every client. Every new item has a fixed item ID, so client and server always agree on what a craft produces, also alongside other item mods.
+
+[h2]Compatibility[/h2]
+
+[list]
+[*][b]Tool Resizer[/b] and [b]PlacementPlus[/b] set tool sizes themselves and take precedence over the sizes above. Harmless.
+[*][b]Caveling Divining Rod[/b] and other mods that add recipes to the same workbenches keep their place; Complete Tools' window goes after theirs.
+[*]If another mod already filled one of the empty slots in the first window of the Galaxite or Solarite Workbench, that one tool is left out, and the game log says which.
+[*][b]If the setting doesn't stick:[/b] General Mod Config Menu is known to turn off saving for other mods' settings. Disable it while you change the setting.
+[/list]
+
+[h2]Requirements[/h2]
+
+[list]
+[*]CoreLib
+[*]Simple Crafting Pool Extender — the extra workbench windows
+[*]Mod Settings Menu — the setting
+[/list]
+
+English and German, following your in-game language.
+
+[hr][/hr]
+
+Built with the official Pugstorm Core Keeper Mod SDK. Personal-use, non-commercial (Core Keeper EULA). Not affiliated with or endorsed by Pugstorm.
