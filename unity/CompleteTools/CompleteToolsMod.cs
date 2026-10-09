@@ -29,6 +29,9 @@ namespace CompleteTools
                 // Must precede the database conversion, which numbers every object it finds unmapped.
                 ObjectIdSeeder.SeedAll(ItemRegistration.RegisteredNames);
 
+                // The pre-conversion database snapshot resolves recipe ingredients by name, so they must be mapped too.
+                ObjectIdSeeder.SeedIngredients(ItemRegistration.Prefabs);
+
                 // CoreLib resolves the names to ObjectIDs at the loot table conversion, after the seeds above.
                 LootRegistration.RegisterAll();
             }

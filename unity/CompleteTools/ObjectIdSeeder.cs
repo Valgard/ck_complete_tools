@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PugMod;
 using UnityEngine;
@@ -52,6 +53,37 @@ namespace CompleteTools
                 }
 
                 lookup[name] = id;
+            }
+        }
+
+        /// <summary>
+        /// Maps each vanilla ingredient name of the prefabs' recipes to its ObjectID. The game snapshots every block
+        /// prefab's ObjectInfo into the managed database before the conversion has added the vanilla names to the
+        /// lookup, and resolves ingredients by name there, so an unmapped one is stored as ObjectID.None. The value
+        /// seeded is the one the converter would add later, so it cannot conflict. Call after <see cref="SeedAll"/>.
+        /// </summary>
+        public static void SeedIngredients(IEnumerable<ObjectAuthoring> prefabs)
+        {
+            var lookup = Lookup();
+            if (lookup == null)
+                return;
+
+            foreach (var prefab in prefabs)
+            {
+                var item = prefab.GetComponent<InventoryItemAuthoring>();
+                if (item == null || item.requiredObjectsToCraft == null)
+                    continue;
+
+                foreach (var ingredient in item.requiredObjectsToCraft)
+                {
+                    string name = ingredient.objectName;
+                    if (lookup.ContainsKey(name))
+                        continue;
+                    if (Enum.TryParse(name, out ObjectID id) && id != ObjectID.None)
+                        lookup.Add(name, id);
+                    else
+                        Debug.LogError($"[CompleteTools] {prefab.objectName}: ingredient {name} is not a known ObjectID; its recipe would be unresolved");
+                }
             }
         }
     }

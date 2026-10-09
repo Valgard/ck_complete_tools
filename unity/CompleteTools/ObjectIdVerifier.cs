@@ -61,12 +61,35 @@ namespace CompleteTools
                 else if (converted != name)
                     Debug.LogError($"[CompleteTools] The converted database holds {converted} under ObjectID {(int)id}, not {name}");
 
+                VerifyRecipe(name, id);
+
                 // A collision is otherwise silent: the database merges duplicate ObjectIDs and their properties overwrite each other.
                 if (holders != null)
                 {
                     foreach (var other in holders[id].Where(n => n != name))
                         Debug.LogError($"[CompleteTools] ObjectID {(int)id} of {name} is also held by {other}; the two objects collide");
                 }
+            }
+        }
+
+        // The managed snapshot is what other mods (Item Browser) read; it is built before the conversion.
+        private static void VerifyRecipe(string name, ObjectID id)
+        {
+            var info = PugDatabase.GetObjectInfo(id);
+            if (info == null)
+            {
+                Debug.LogError($"[CompleteTools] {name} (ObjectID {(int)id}) is missing from the managed object database");
+                return;
+            }
+            if (info.requiredObjectsToCraft == null)
+                return;
+
+            foreach (var ingredient in info.requiredObjectsToCraft)
+            {
+                if (ingredient.objectID == ObjectID.None)
+                    Debug.LogError($"[CompleteTools] {name}: the managed database holds a recipe ingredient with ObjectID None");
+                else if (PugDatabase.GetObjectInfo(ingredient.objectID) == null)
+                    Debug.LogError($"[CompleteTools] {name}: recipe ingredient {ingredient.objectID} has no entry in the managed database");
             }
         }
     }

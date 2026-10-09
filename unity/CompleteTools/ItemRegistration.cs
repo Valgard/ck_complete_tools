@@ -15,6 +15,10 @@ namespace CompleteTools
     public static class ItemRegistration
     {
         private static readonly HashSet<string> Registered = new HashSet<string>();
+        private static readonly List<ObjectAuthoring> RegisteredPrefabs = new List<ObjectAuthoring>();
+
+        /// <summary>The prefabs that got a data block, for resolving their recipe ingredients.</summary>
+        public static IEnumerable<ObjectAuthoring> Prefabs => RegisteredPrefabs;
 
         /// <summary>Whether <paramref name="objectName"/> got a data block, so a recipe may name it.</summary>
         public static bool IsRegistered(string objectName) => Registered.Contains(objectName);
@@ -65,6 +69,7 @@ namespace CompleteTools
                 block.name = tool.ObjectName;
                 authoring.authoringRef = block;
                 Registered.Add(tool.ObjectName);
+                RegisteredPrefabs.Add(authoring);
                 Debug.Log($"[CompleteTools] Registered {tool.ObjectName}");
             }
         }
