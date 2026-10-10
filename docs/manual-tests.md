@@ -274,19 +274,24 @@ Record each run here: date, game build, client or server, which mods were
 loaded, and per test PASS, FAIL or not run, with what was seen when it was not a
 plain pass.
 
+**Run of 2026-10-10**, game build 1.3.0.6, client and local dedicated server,
+loaded: Complete Tools, CoreLib, Mod Settings Menu, Simple Crafting Pool
+Extender; Caveling Divining Rod added for test 13. Test 11 ran on a
+`TestFixtures` build the day before; everything else on the normal build.
+
 | Test | Result | Notes |
 |---|---|---|
-| 1. Setting off: vanilla workbenches | | |
-| 2. Setting off: titled windows | | |
-| 3. Setting on: loot tools placed | | |
-| 4. Craft each new tool | | |
-| 5. Power values | | |
-| 6. Same values after a restart | | |
-| 7. Tile sizes | | |
-| 8. Galaxite Hoe glows | | |
-| 9. Galaxite Sledge Hammer recipe | | |
-| 10. CoreLib loot lines | | |
-| 11. Loot drops | | |
-| 12. Dedicated server | | |
-| 13. Caveling Divining Rod | | |
-| 14. Whole session | | |
+| 1. Setting off: vanilla workbenches | PASS | |
+| 2. Setting off: titled windows | PASS | |
+| 3. Setting on: loot tools placed | PASS | |
+| 4. Craft each new tool | PASS | |
+| 5. Power values | PASS | |
+| 6. Same values after a restart | PASS | |
+| 7. Tile sizes | PASS | Tool Resizer off |
+| 8. Galaxite Hoe glows | PASS | |
+| 9. Galaxite Sledge Hammer recipe | PASS | |
+| 10. CoreLib loot lines | PASS | |
+| 11. Loot drops | PASS | fixture build, 2026-10-09 |
+| 12. Dedicated server | PASS | the twelve `ObjectID` lines identical on client and server |
+| 13. Caveling Divining Rod | PASS | Iron Workbench: rod alone in window 4, Iron Sledge Hammer and Garden Trowel in window 5, both titled "Werkzeuge"; client and server |
+| 14. Whole session | PASS | no Complete Tools warning or error, no `CompileFailed`, no missing-title warning |
