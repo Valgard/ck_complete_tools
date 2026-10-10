@@ -101,7 +101,8 @@ namespace CompleteTools
             }
             catch (Exception e)
             {
-                Debug.LogError($"[CompleteTools] Update: {e}");
+                // Runs every frame: a persistent fault (in ObjectIdVerifier.Poll before it is done) is logged once.
+                FaultLog.Error("Update", e);
             }
         }
     }

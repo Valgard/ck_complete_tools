@@ -69,7 +69,8 @@ namespace CompleteTools
             }
             catch (Exception e)
             {
-                Debug.LogError($"[CompleteTools] WindowTitlePatch: {e}");
+                // Runs per window per frame: a persistent fault is logged once, not every frame.
+                FaultLog.Error("WindowTitlePatch", e);
             }
         }
 
