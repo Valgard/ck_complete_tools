@@ -43,7 +43,10 @@ namespace CompleteTools.Tests
             return list;
         }
 
-        private static string Writes(PlanResult r) => string.Join(",", r.Writes.Select(w => w.Index + ":" + (w.Item ?? "-")));
+        // A trailing * marks a vanilla item: WorkbenchInjector resolves those through the ObjectID enum and every other
+        // name as a registered modded item, so a lost or inverted IsVanilla would empty the slot in game.
+        private static string Writes(PlanResult r) =>
+            string.Join(",", r.Writes.Select(w => w.Index + ":" + (w.Item == null ? "-" : w.Item + (w.IsVanilla ? "*" : ""))));
 
         private static void CheckSlotPlanner()
         {
@@ -80,15 +83,15 @@ namespace CompleteTools.Tests
             );
             Check(
                 "SettingOn_WritesEveryWindowEntry",
-                Writes(SlotPlanner.Plan(Station("TinWorkbench"), Slots(18), true)) == "18:TinSledge,19:DrillTool"
-                    && Writes(SlotPlanner.Plan(Station("CopperWorkbench"), Slots(18), true)) == "18:CopperFishingRod,19:CopperSledge"
+                Writes(SlotPlanner.Plan(Station("TinWorkbench"), Slots(18), true)) == "18:TinSledge*,19:DrillTool*"
+                    && Writes(SlotPlanner.Plan(Station("CopperWorkbench"), Slots(18), true)) == "18:CopperFishingRod,19:CopperSledge*"
                     && Writes(SlotPlanner.Plan(Station("VoidAltarWorkbench"), Slots(8), true))
                         == "8:-,9:-,10:-,11:-,12:ReluciteMiningPick,13:ReluciteShovel,14:ReluciteHoe,15:ReluciteFishingRod,16:ReluciteSledge"
             );
             var vanillaSledge = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3, 4), false);
             Check("SettingOff_KeepsUngatedItems", Writes(vanillaSledge) == "2:SolariteShovel,3:SolariteHoe,4:-");
             var gal = SlotPlanner.Plan(Station("GalaxiteWorkbench"), Slots(18, 3, 4, 5), true);
-            Check("GapStation_OverwritesExistingNone", gal.Errors.Count == 0 && Writes(gal) == "3:GalaxiteHoe,4:GalaxiteSledge");
+            Check("GapStation_OverwritesExistingNone", gal.Errors.Count == 0 && Writes(gal) == "3:GalaxiteHoe,4:GalaxiteSledge*");
             var sol = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 4), true);
             Check(
                 "GapOccupied_SkipsThatEntryOnly",
@@ -101,10 +104,20 @@ namespace CompleteTools.Tests
             // Gated off, the sledge slot is not written, so another mod holding it is not an error.
             var solOff = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(18, 2, 3), false);
             Check("GapOccupied_GatedOffIsSilent", solOff.Errors.Count == 0 && Writes(solOff) == "2:SolariteShovel,3:SolariteHoe");
+            // A list shorter than a gap index (a game update that shrank it): those entries are reported, not indexed.
+            var shortGap = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(3, 2), true);
+            Check(
+                "GapBeyondListEnd_ReportedNotWritten",
+                !shortGap.StationSkipped
+                    && Writes(shortGap) == "2:SolariteShovel"
+                    && shortGap.Errors.Count == 2
+                    && shortGap.Errors[0].Contains("slot 3 does not exist")
+                    && shortGap.Errors[1].Contains("slot 4 does not exist")
+            );
             var longer = SlotPlanner.Plan(Station("IronWorkBench"), Slots(19), true);
             Check(
                 "LongerList_AppendsAfterForeignEntries",
-                longer.Errors.Count == 0 && Writes(longer) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
+                longer.Errors.Count == 0 && Writes(longer) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge*,25:StoneSeeder*"
             );
             // caveling-divining-rod's InjectCraftableObject: first placeholder, else append. The vanilla Iron list has
             // no placeholder, so the rod lands at 18; ours runs after every mod's Init and must open window 5.
@@ -121,11 +134,11 @@ namespace CompleteTools.Tests
                 "DiviningRodFirst_KeepsItsOwnWindow",
                 iron.IndexOf(rod) == 18
                     && withRod.Errors.Count == 0
-                    && Writes(withRod) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge,25:StoneSeeder"
+                    && Writes(withRod) == "19:-,20:-,21:-,22:-,23:-,24:IronSledge*,25:StoneSeeder*"
                     && withRodOff.Writes.Count == 0
             );
             var shorter = SlotPlanner.Plan(Station("IronWorkBench"), Slots(17), true);
-            Check("ShorterList_StillAlignsWindow", shorter.Errors.Count == 0 && Writes(shorter) == "17:-,18:IronSledge,19:StoneSeeder");
+            Check("ShorterList_StillAlignsWindow", shorter.Errors.Count == 0 && Writes(shorter) == "17:-,18:IronSledge*,19:StoneSeeder*");
             var sixth = SlotPlanner.Plan(Station("CopperWorkbench"), Slots(30), true);
             Check("SixthWindow_SkipsStation", sixth.StationSkipped && sixth.Writes.Count == 0 && sixth.Errors.Count == 1 && sixth.Errors[0].Contains("6"));
             bool onBoundary = true;
