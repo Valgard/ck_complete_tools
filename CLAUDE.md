@@ -132,10 +132,11 @@ rod (write a placeholder instead).
 With the setting off, the Wood, Tin, Iron and Scarlet workbenches showed an
 empty fourth window although vanilla's
 `SimpleCraftingUIContainer.ShowCraftingUI` skips a window with no available
-recipe (`Pug.Other:339027`). Probably Simple Crafting Pool Extender's extra
-windows draw it; not traced. The planner therefore drops placeholder writes past
-the list's end and past the last written item. Items never move; only trailing
-padding goes.
+recipe (`Pug.Other:339027`). Simple Crafting Pool Extender is not the cause: its
+extra windows go through the same check. So that range was not pure `None` for
+the game, and why is not traced. The planner therefore drops placeholder writes
+past the list's end and past the last written item. Items never move; only
+trailing padding goes.
 
 ### Every added window needs a title
 
