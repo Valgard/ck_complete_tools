@@ -46,10 +46,24 @@ namespace CompleteTools
                 }
 
                 // Only other mods' seeds are in the lookup this early; ObjectIdVerifier catches counter-assigned clashes.
+                // On a clash the id is NOT seeded. Seeding it would merge both objects in the database and break the
+                // other mod's item as well, in every game. Left to the counter, our item keeps working and risks a
+                // client/server mismatch only, which ObjectIdVerifier then reports.
+                string holder = null;
                 foreach (var pair in lookup)
                 {
                     if (pair.Value == id)
-                        Debug.LogError($"[CompleteTools] ObjectID {fixedId} for {name} is already seeded for {pair.Key}; both objects will collide");
+                    {
+                        holder = pair.Key;
+                        break;
+                    }
+                }
+                if (holder != null)
+                {
+                    Debug.LogError(
+                        $"[CompleteTools] ObjectID {fixedId} for {name} is already seeded for {holder}; not seeding it, so the game numbers it and client and server may disagree"
+                    );
+                    continue;
                 }
 
                 lookup[name] = id;
