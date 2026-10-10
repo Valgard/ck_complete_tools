@@ -1,4 +1,5 @@
 using System.Linq;
+using Pug.Properties;
 using PugMod;
 using UnityEngine;
 
@@ -41,52 +42,86 @@ namespace CompleteTools
             }
             _done = true;
 
+            try
+            {
+                VerifyAll(properties);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[CompleteTools] ObjectID verification aborted; the result is unknown for every tool not logged above: {e}");
+            }
+        }
+
+        private static void VerifyAll(PropertyLookup.Enum<ObjectID> properties)
+        {
             var lookup = ObjectIdSeeder.Lookup();
             var holders = lookup?.ToLookup(pair => pair.Value, pair => pair.Key);
+            if (holders == null)
+                Debug.LogError("[CompleteTools] ObjectID collision check skipped: the game's ObjectIDLookup is unavailable");
+
             foreach (var name in ItemRegistration.RegisteredNames)
             {
-                var id = API.Authoring.GetObjectID(name);
-                if (id == ObjectID.None)
+                try
                 {
-                    Debug.LogError($"[CompleteTools] {name} has no ObjectID after the database conversion");
-                    continue;
+                    Verify(name, properties, holders);
                 }
-
-                bool ok = true;
-                if (FixedObjectIds.ByName.TryGetValue(name, out int fixedId) && (int)id != fixedId)
+                catch (System.Exception e)
                 {
-                    ok = false;
-                    Debug.LogError($"[CompleteTools] ObjectID {name} = {(int)id}, not its fixed {fixedId}; client and server may disagree");
+                    // Without this, the tool's missing ObjectID line would read as a failed check rather than none.
+                    Debug.LogError($"[CompleteTools] {name}: ObjectID verification threw; the result is unknown: {e}");
                 }
-
-                if (!properties.TryGetPropertyString(id, "name", out string converted))
-                {
-                    ok = false;
-                    Debug.LogError($"[CompleteTools] The converted database has no object under ObjectID {(int)id}; {name} was converted elsewhere");
-                }
-                else if (converted != name)
-                {
-                    ok = false;
-                    Debug.LogError($"[CompleteTools] The converted database holds {converted} under ObjectID {(int)id}, not {name}");
-                }
-
-                if (!VerifyRecipe(name, id))
-                    ok = false;
-
-                // A collision is otherwise silent: the database merges duplicate ObjectIDs and their properties overwrite each other.
-                if (holders != null)
-                {
-                    foreach (var other in holders[id].Where(n => n != name))
-                    {
-                        ok = false;
-                        Debug.LogError($"[CompleteTools] ObjectID {(int)id} of {name} is also held by {other}; the two objects collide");
-                    }
-                }
-
-                // Printed only for an id the converted database confirms, so the client and server logs can differ.
-                if (ok)
-                    Debug.Log($"[CompleteTools] ObjectID {name} = {(int)id}");
             }
+        }
+
+        private static void Verify(string name, PropertyLookup.Enum<ObjectID> properties, ILookup<ObjectID, string> holders)
+        {
+            var id = API.Authoring.GetObjectID(name);
+            if (id == ObjectID.None)
+            {
+                Debug.LogError($"[CompleteTools] {name} has no ObjectID after the database conversion");
+                return;
+            }
+
+            bool ok = true;
+            if (FixedObjectIds.ByName.TryGetValue(name, out int fixedId) && (int)id != fixedId)
+            {
+                ok = false;
+                Debug.LogError($"[CompleteTools] ObjectID {name} = {(int)id}, not its fixed {fixedId}; client and server may disagree");
+            }
+
+            if (!properties.TryGetPropertyString(id, "name", out string converted))
+            {
+                ok = false;
+                Debug.LogError($"[CompleteTools] The converted database has no object under ObjectID {(int)id}; {name} was converted elsewhere");
+            }
+            else if (converted != name)
+            {
+                ok = false;
+                Debug.LogError($"[CompleteTools] The converted database holds {converted} under ObjectID {(int)id}, not {name}");
+            }
+
+            if (!VerifyRecipe(name, id))
+                ok = false;
+
+            // A collision is otherwise silent: the database merges duplicate ObjectIDs and their properties overwrite each other.
+            if (holders != null)
+            {
+                foreach (var other in holders[id].Where(n => n != name))
+                {
+                    ok = false;
+                    Debug.LogError($"[CompleteTools] ObjectID {(int)id} of {name} is also held by {other}; the two objects collide");
+                }
+            }
+            else if (ok)
+            {
+                ok = false;
+                Debug.LogWarning($"[CompleteTools] {name}: ObjectID {(int)id} not confirmed, the collision check could not run");
+            }
+
+            // Printed only for an id the converted database confirms and no other name holds, so the client and
+            // server logs can differ.
+            if (ok)
+                Debug.Log($"[CompleteTools] ObjectID {name} = {(int)id}");
         }
 
         // The managed snapshot is what other mods (Item Browser) read; it is built before the conversion.
