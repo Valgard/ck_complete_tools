@@ -51,7 +51,7 @@ namespace CompleteTools
             return ids;
         }
 
-        /// <summary>FNV-1a 32-bit over the UTF-16 code units; <c>string.GetHashCode</c> is randomised per process.</summary>
+        /// <summary>FNV-1a 32-bit over the UTF-16 code units; <c>string.GetHashCode</c> is not guaranteed stable across runtimes or processes.</summary>
         public static uint Fnv1a32(string text)
         {
             uint hash = 2166136261u;

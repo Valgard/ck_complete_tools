@@ -18,8 +18,10 @@ namespace CompleteTools
         public static bool LootToolsCraftable => _lootToolsCraftable != null && _lootToolsCraftable.Value;
 
         /// <summary>
-        /// Declares the section. Call from <c>IMod.EarlyInit</c>: the value is read at bake time,
-        /// which runs after EarlyInit and before Init.
+        /// Declares the section. The value is read once, by <see cref="WorkbenchInjector"/> on the first
+        /// <c>IMod.Update</c>, and the world conversion then bakes the edited workbench lists. Binding in
+        /// <c>IMod.Init</c> would be early enough for that; <c>EarlyInit</c> is used because it is also early
+        /// enough for a read during the startup conversion, which runs between EarlyInit and Init.
         /// </summary>
         public static void Register(IMod mod)
         {

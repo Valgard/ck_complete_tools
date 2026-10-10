@@ -26,8 +26,10 @@ namespace CompleteTools
                 _firstPoll = Time.realtimeSinceStartup;
 
             // ObjectIDLookup cannot serve as the readiness signal or the evidence: it holds our seeds from EarlyInit
-            // on, and the conversion only TryAdds to it. ObjectProperties is assigned once the conversion is done
-            // (a dedicated server converts after Init), and its "name" entries sit at the index the converter used.
+            // on, and the conversion only TryAdds to it. ObjectProperties is assigned by the startup conversion in
+            // ECSManager.Init (Pug.Other:2560 on 1.3.0.6), and its "name" entries sit at the index the converter
+            // used. On 1.3.0.6 that conversion runs before IMod.Init on client and dedicated server alike, so the
+            // first poll finds it; polling keeps the check correct on a build that orders it otherwise.
             var properties = API.Authoring.ObjectProperties;
             if (properties == null)
             {

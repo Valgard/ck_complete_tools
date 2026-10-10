@@ -17,8 +17,8 @@ lets you opt into crafting the tools the game otherwise only hands out as loot.
   | Sledge hammer | Wood, Solarite, Relucite | loot; craftable with the setting on |
 
   Each follows its vanilla neighbours: level and power grow with the material,
-  hoes and shovels grow their area one step per tier (hoes up to 9×9, shovels up
-  to 5×5), and the recipes use the handle material of their tier. The Relucite
+  hoes grow their area one step per tier up to 9×9, shovels one step every other
+  tier up to 5×5, and the recipes use the handle material of their tier. The Relucite
   Pickaxe breaks the common walls of Breaker's Reach; the Relucite Fishing Rod
   reaches its water without other gear.
 - **Loot-only tools craftable — optional, off by default.** One setting under
@@ -60,8 +60,8 @@ offers, so a guest with the setting on can craft hammers in a world whose host
 has it off.
 
 Everything else works on dedicated servers. The mod must be installed on both
-sides. Every new item has a fixed ID, so client and server always agree on what
-a craft produces, also with other item mods installed.
+sides. Every new item has a fixed ID that does not depend on which other item mods
+are installed, so client and server agree on what a craft produces.
 
 ## Compatibility
 

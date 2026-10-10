@@ -9,19 +9,17 @@ namespace CompleteTools
     /// <summary>
     /// Gives the crafting windows this mod adds a title. A workbench prefab carries one title per
     /// window (<c>CraftingUISettings.titles</c>); a window past the end logs
-    /// <c>Missing title for crafting UI window</c> every frame (Pug.Other:370852) and falls back to the default title.
-    /// <see cref="CraftingBuilding.GetCraftingUISettings"/> (Pug.Other:318081, declared on the class itself) is
-    /// read from <c>CraftingBuildingTitle.Update</c> for every window, every frame, and returns a settings object
+    /// <c>Missing title for crafting UI window</c> every frame and falls back to the default title.
+    /// <see cref="CraftingBuilding.GetCraftingUISettings"/> (declared on the class itself) is read from
+    /// <c>SmallTitleUIBackground.Update</c> for every window, every frame, and returns a settings object
     /// shared by all buildings of that kind, so the padded copy is cached and the shared object is never touched.
+    /// Pug.Other on 1.3.0.6: the getter :318081, the Update :370819, the warning :370852.
     /// </summary>
     [HarmonyPatch(typeof(CraftingBuilding), nameof(CraftingBuilding.GetCraftingUISettings))]
     internal static class WindowTitlePatch
     {
         /// <summary>The vanilla term "Tools"/"Werkzeuge", used by the vanilla tool workbenches' own titles.</summary>
         private const string ToolsTerm = "tools";
-
-        /// <summary>Recipe slots per window (<c>SimpleCraftingUI</c>, Pug.Other:339044).</summary>
-        private const int SlotsPerWindow = 6;
 
         private sealed class Entry
         {
@@ -49,7 +47,7 @@ namespace CompleteTools
                 if (!recipes.IsCreated)
                     return;
                 // The list as it is now: another mod may have appended to it, the planner may have trimmed it.
-                int windows = (recipes.Length + SlotsPerWindow - 1) / SlotsPerWindow;
+                int windows = (recipes.Length + SlotPlanner.WindowSize - 1) / SlotPlanner.WindowSize;
                 if (__result.titles.Count >= windows)
                     return;
 

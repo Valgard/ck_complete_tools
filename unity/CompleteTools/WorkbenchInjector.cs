@@ -6,8 +6,9 @@ namespace CompleteTools
 {
     /// <summary>
     /// Applies <see cref="SlotPlanner"/> to each station's <c>CraftingAuthoring.canCraftObjects</c>.
-    /// Call once after every mod's <c>IMod.Init</c> and before conversion: from the first
-    /// <c>IMod.Update</c>, see <see cref="CompleteToolsMod"/>.
+    /// Call once after every mod's <c>IMod.Init</c> and before the world conversion (the startup conversion has
+    /// already run; see <see cref="VanillaTweaksPatch"/>): from the first <c>IMod.Update</c>, see
+    /// <see cref="CompleteToolsMod"/>.
     /// </summary>
     public static class WorkbenchInjector
     {

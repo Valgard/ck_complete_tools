@@ -97,12 +97,12 @@ The remaining decisions follow from the drivers:
   postfix on `CraftingBuilding.GetCraftingUISettings`, because titles live on a
   graphical prefab out of runtime reach.
 - **The setting is per player.** A Mod Settings Menu v1 toggle, bound in
-  `EarlyInit` because the bake reads it, applied only after a restart. v1 has no
-  access level, and code against the unpublished v2 API would fail to compile
-  for every v1 user. Enforcing it on a server would need a check in
-  `InventoryUpdateSystem.ProcessCraftingJob`, which is Burst-compiled and
-  handles every inventory change; un-Bursting it is process-wide and its cost
-  unmeasured, so it is not done.
+  `EarlyInit` and read once by the workbench injection on the first `Update`,
+  applied only after a restart. v1 has no access level, and code against the
+  unpublished v2 API would fail to compile for every v1 user. Enforcing it on a
+  server would need a check in `InventoryUpdateSystem.ProcessCraftingJob`, which
+  is Burst-compiled and handles every inventory change; un-Bursting it is
+  process-wide and its cost unmeasured, so it is not done.
 - **Vanilla corrections in a `PugDatabasePostConverter.PostConvert` prefix**:
   the Galaxite Sledge Hammer gains a Coral Wood Plank handle like every other
   hammer, the Galaxite Shovel goes from 3×3 to 4×4 so shovel sizes rise

@@ -55,6 +55,10 @@ namespace CompleteTools
         /// <summary>The pool extender's ceiling on windows per station.</summary>
         public const int MaxWindows = 5;
 
+        /// <summary>
+        /// Recipe slots per crafting window: the stride of <c>SimpleCraftingUIContainer.ShowCraftingUI</c>
+        /// (Pug.Other:339027, :339040 on 1.3.0.6).
+        /// </summary>
         public const int WindowSize = 6;
 
         private static int RoundUpToWindow(int count) => (count + WindowSize - 1) / WindowSize * WindowSize;

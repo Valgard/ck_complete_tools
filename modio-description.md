@@ -20,11 +20,11 @@ hands out as loot.
 
 The shovels, hoes, pickaxe and rods are crafted at the workbench of their
 material (the Relucite tools at the Relucite Smithing Table), with the handle
-material of its tier. Levels, power, durability and swing follow the vanilla
-tools of the same kind. The three new hammers are loot like their vanilla
-siblings, and craftable only with the setting below switched on: the Wood Sledge
-Hammer from wooden crates and world chests, the Solarite and Relucite ones from
-chests of their tier.
+material of their tier. Levels, power, durability and swing follow the vanilla
+tools of the same kind. The three new hammers drop as loot, like their vanilla
+siblings: the Wood Sledge Hammer from wooden crates and world chests, the
+Solarite and Relucite ones from chests of their tier. They are craftable only
+with the setting below switched on.
 
 ## Optional: loot-only tools craftable
 
@@ -52,8 +52,8 @@ Both are undone when you remove the mod.
 ## Multiplayer
 
 Works on dedicated servers; install it on the server and on every client. Every
-new item has a fixed item ID, so client and server always agree on what a craft
-produces, also alongside other item mods.
+new item has a fixed item ID that does not depend on which other item mods are
+installed, so client and server agree on what a craft produces.
 
 ## Compatibility
 

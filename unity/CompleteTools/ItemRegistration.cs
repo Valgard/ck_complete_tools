@@ -78,7 +78,7 @@ namespace CompleteTools
         /// <summary>
         /// A stable, non-empty address per object name: two FNV-1a 64-bit hashes of
         /// <c>"CompleteTools/" + objectName</c> with different offset bases.
-        /// <c>string.GetHashCode</c> is not used because its stability across runtimes is not guaranteed.
+        /// <c>string.GetHashCode</c> is not used because it is not guaranteed stable across runtimes or processes.
         /// </summary>
         private static DataBlockAddress AddressFor(string objectName)
         {

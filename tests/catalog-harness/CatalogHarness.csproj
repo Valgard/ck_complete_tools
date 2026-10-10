@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    A standalone harness for ToolCatalog, the mod's data as code. ToolCatalog has no Unity or game
-    types, so it compiles here without a stub layer. The source is compiled in, not copied. The
-    repo's .gitignore exempts tests/**/*.csproj.
+    A standalone harness for ToolCatalog, SlotPlanner and FixedObjectIds. None of the three may use
+    Unity or game types, so they compile here without a stub layer. The sources are compiled in,
+    not copied. The repo's .gitignore exempts tests/**/*.csproj.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

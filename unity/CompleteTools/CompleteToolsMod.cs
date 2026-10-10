@@ -21,7 +21,7 @@ namespace CompleteTools
             // One guard per step: a throw in one must not skip the others. Seeding above all runs for whatever
             // did get registered, or those objects get counter-assigned ids that differ between client and server.
 
-            // Bake-time setting: must be bound before the database conversion.
+            // Read on the first Update (WorkbenchInjector); EarlyInit also covers a read in the startup conversion.
             Step("Settings", () => Settings.Register(this));
 
             // Runtime data blocks are refused once ScriptableData has started loading.

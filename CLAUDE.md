@@ -51,7 +51,8 @@ Runtime classes in the `CompleteTools` namespace, by when they run:
   `EntityAuthoringDataBlock` per prefab, fixed address; loads CoreLib's
   `EntityModule` and `EquipmentSlotModule`), `ObjectIdSeeder.SeedAll` and
   `SeedIngredients`, `LootRegistration.RegisterAll` (CoreLib
-  `LootDropModule.AddNewDrop`, random drops only).
+  `LootDropModule.AddNewDrop`, non-guaranteed; CoreLib appends each drop to the
+  guaranteed list as well, where it is never reached).
 - **`CompleteToolsMod.Update`**, first call: `WorkbenchInjector.ApplyAll` writes
   the planner's result into each station's `CraftingAuthoring.canCraftObjects`.
   Every call: `ObjectIdVerifier.Poll` until the database has converted, then once.
@@ -89,19 +90,21 @@ only `TryAdd`s. The fixed address stays as a second line. Consequences:
   is the identity in saves, the localisation keys (`Items/<name>`), the sprite
   pins and the id; a changed id breaks multiplayer between versions.
 - **Verify against `API.Authoring.ObjectProperties`, not `GetObjectID`.**
-  `GetObjectID` and `PugDatabase.GetObjectInfo` read the lookup we seeded, so they
-  echo the seed whatever the conversion did. `ObjectProperties` is assigned only
-  after the conversion (1.3.0.5: `Pug.Other:2560`), and its `"name"` entries sit
-  at the index the converter used. `ObjectIdVerifier` uses it, which makes its
-  `ObjectID <name> = <id>` line evidence rather than an echo: the line is logged
-  only for an id the converted database confirms.
+  `GetObjectID` and `PugDatabase.GetObjectInfo` read the lookup we seeded, so
+  they echo the seed whatever the conversion did. `ObjectProperties` is assigned
+  only after the startup conversion in `ECSManager.Init` (1.3.0.5–1.3.0.6:
+  `Pug.Other:2560`), and its `"name"` entries sit at the index the converter
+  used. `ObjectIdVerifier` uses it, which makes its `ObjectID <name> = <id>`
+  line evidence rather than an echo: the line is logged only for an id the
+  converted database confirms.
 
 ### Recipe ingredients must be in the lookup too
 
 `PugDatabase.UpdateEntityMonos` snapshots every block's managed `ObjectInfo`
-before the conversion (1.3.0.5: `Pug.Other:2551`) and never refreshes it. It
-resolves recipe ingredients by name through the lookup, which at that moment
-holds only our seeds — vanilla names arrive during the conversion. So our items'
+before the conversion (1.3.0.5–1.3.0.6: `Pug.Other:2551`) and never refreshes
+it. It resolves recipe ingredients by name through the lookup, which at that
+moment holds only pre-seeded names (ours and any other mod's) and no vanilla
+ones — vanilla names arrive during the conversion. So our items'
 managed recipes carried `ObjectID.None` ingredients, and Item Browser threw a
 `NullReferenceException` in `ObjectUtility.GetValue` on opening its Items tab.
 Crafting itself was unaffected (the ECS side resolves at conversion). The bug
@@ -126,12 +129,13 @@ rod (write a placeholder instead).
 
 ### A trailing window of placeholders shows as an empty window
 
-With the setting off, the Wood, Tin, Iron and Scarlet workbenches showed an empty
-fourth window although vanilla's `SimpleCraftingBuilding` checks for one
-(`Pug.Other:339027`). Probably Simple Crafting Pool Extender's extra windows draw
-it; not traced. The planner therefore drops placeholder writes past the list's
-end and past the last written item. Items never move; only trailing padding
-goes.
+With the setting off, the Wood, Tin, Iron and Scarlet workbenches showed an
+empty fourth window although vanilla's
+`SimpleCraftingUIContainer.ShowCraftingUI` skips a window with no available
+recipe (`Pug.Other:339027`). Probably Simple Crafting Pool Extender's extra
+windows draw it; not traced. The planner therefore drops placeholder writes past
+the list's end and past the last written item. Items never move; only trailing
+padding goes.
 
 ### Every added window needs a title
 
@@ -146,7 +150,7 @@ the planner trimmed.
 
 The items are named like vanilla (`ReluciteMiningPick`, `SolariteSledge`), with
 no mod prefix — as Caveling Divining Rod does. None of the twelve exists in the
-vanilla `ObjectID` enum (checked on 1.3.0.5). If Pugstorm adds one, remove our
+vanilla `ObjectID` enum (checked on 1.3.0.6). If Pugstorm adds one, remove our
 copy: save loading re-resolves items by name, so players' items carry over.
 The sprite sheets were first cut under `CompleteTools_`-prefixed names; see below.
 
@@ -161,8 +165,11 @@ the descriptions.
 
 Mod Settings Menu **v1** has no access level, so each process bakes its own
 value and the server never checks a station's offer. Enforcing it would need a
-check in the Burst-compiled `InventoryUpdateSystem.ProcessCraftingJob`. Bind it in
-`EarlyInit`: a value the bake reads must be bound before conversion. The SDK here
+check in the Burst-compiled `InventoryUpdateSystem.ProcessCraftingJob`. The value
+is read once, by `WorkbenchInjector` on the first `Update`, and the world
+conversion bakes the edited lists. `Init` would be early enough for that; it is
+bound in `EarlyInit` because that also covers a read during the startup
+conversion, which runs between `EarlyInit` and `Init`. The SDK here
 may compile against Mod Settings Menu v2 sources, so the build cannot catch a
 v2-only call: `Settings.cs` must use only API that the published v1 has, or the
 mod fails with `CompileFailed` for every v1 user.

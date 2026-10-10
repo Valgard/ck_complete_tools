@@ -46,11 +46,15 @@ Every line the mod writes starts with `[CompleteTools]`, so `grep
 '\[CompleteTools\]' Player.log` shows all of them. On a dedicated server the
 same lines are in `CoreKeeperServerLog.txt` (`utils/server.sh log`).
 
-A healthy session prints exactly these, in this order:
+A healthy session prints these groups. On 1.3.0.6 they came in this order on the
+client and the dedicated server alike; the lines within a group follow the game's
+iteration order, so do not read a fixed order into them:
 
 1. At load, twelve `Registered <name>` lines, one per new tool.
-2. `Mod initialized.`
-3. Nine `<Station>: <n> slots written, the list has <m> entries` lines, one per
+2. At startup, once per process, during the startup conversion: `GalaxiteShovel:
+   size 3x3 -> 4x4` and `GalaxiteSledge: recipe gains 20 CoralPlank`.
+3. `Mod initialized.`
+4. Nine `<Station>: <n> slots written, the list has <m> entries` lines, one per
    workbench, in the first frame after every mod's `Init`. On vanilla lists:
 
    | Station | setting off | setting on |
@@ -68,8 +72,6 @@ A healthy session prints exactly these, in this order:
    (`n / m`. With the setting off a station whose only additions are loot tools
    writes nothing, and the Galaxite and Solarite counts include the empty slot
    written in place of the hammer.)
-4. At startup, once per process: `GalaxiteSledge: recipe gains 20
-   CoralPlank` and `GalaxiteShovel: size 3x3 -> 4x4`.
 5. After the object database has been converted, once per process, twelve
    `ObjectID <name> = <id>` lines. A line is printed only for an id the converted
    database confirms, so a missing line (with its error) is the failure signal. The ids

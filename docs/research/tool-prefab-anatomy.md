@@ -2,8 +2,10 @@
 
 Research for Complete Tools, Task 2. Build: `1.3.0.5-cb48`. Decompile citations are
 `<Assembly>:<line>` into
-`~/Projects/checkouts/CoreKeeperDecompile/<Assembly>.decompiled.cs`; asset citations are
-paths under `CoreKeeperDecompile/Resources/Assets/`. Script fileIDs were resolved
+`~/Projects/checkouts/CoreKeeperDecompile-1.3.0.5-cb48/<Assembly>.decompiled.cs`, the
+checkout of that build (the unversioned `CoreKeeperDecompile` symlink follows the newest
+build, where some lines have moved); asset citations are paths under
+`CoreKeeperDecompile-1.3.0.5-cb48/Resources/Assets/`. Script fileIDs were resolved
 through `Resources/script_lookup.tsv`. Only static analysis was done: nothing here was
 run in game. Every statement marked **inferred** is a conclusion drawn from the code,
 and nobody has measured it.
@@ -241,7 +243,11 @@ What the code shows:
 3. Conversion runs in `ECSManager.StartEcs` → `ConvertAuthoringDataRoutine`, server
    world first and then client world (`Pug.Other:2762-2850`). It runs on **entering a
    world**: `SceneHandler` (`Pug.Other:383130`) and `RadicalJoinGameMenu` (`:351545`).
-   It does not run at boot. So `PostConvert` runs once per world, per world load.
+   **Correction:** it also runs once at startup. `ECSManager.Init` configures the
+   post-converters and converts `serverAuthoringPrefab` (`Pug.Other:2550-2554`), between
+   `EarlyInit` and `Init`, and the 1.3.0.6 client and server logs both show `PostConvert`
+   firing there. So `PostConvert` runs once at startup and then once per world load,
+   which is why the prefix below has to be idempotent.
 4. `IMod.Init` runs on the loader's first `Update` (`PugMod.Loader:1214-1216`, dispatch
    `:842-862`). On a client that is long before any world is entered, so an `Init`-time
    edit of the vanilla prefab is in time. `caveling-divining-rod` relies on exactly that

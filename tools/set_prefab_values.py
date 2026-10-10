@@ -78,7 +78,7 @@ SLEDGE_SOUNDS = {"attackSoundId": 620738550, "impactSoundId": -1489610038}
 # GalaxiteShovelEntity's GlowLightAuthoring.
 GALAXITE_GLOW = ("{r: 0.2688679, g: 0.79738075, b: 1, a: 1}", 0.5)
 
-# --- The twelve tools (spec: Game values, Recipes) ------------------------------------
+# --- The twelve tools (values: the spec that ADR 001's More Information recovers) -----
 
 # objectName: kind, area, rarity, power multiplier, size, durability, repair, recipe
 # fmt: off
