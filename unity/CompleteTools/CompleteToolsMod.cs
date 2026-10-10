@@ -18,26 +18,34 @@ namespace CompleteTools
         // Every body is wrapped: the loader reports only the first exception any mod throws.
         public void EarlyInit()
         {
+            // One guard per step: a throw in one must not skip the others. Seeding above all runs for whatever
+            // did get registered, or those objects get counter-assigned ids that differ between client and server.
+
+            // Bake-time setting: must be bound before the database conversion.
+            Step("Settings", () => Settings.Register(this));
+
+            // Runtime data blocks are refused once ScriptableData has started loading.
+            Step("ItemRegistration", () => ItemRegistration.RegisterAll(API.ModLoader.LoadedMods.FirstOrDefault(m => m.Handlers.Contains(this))));
+
+            // Must precede the database conversion, which numbers every object it finds unmapped.
+            Step("SeedAll", () => ObjectIdSeeder.SeedAll(ItemRegistration.RegisteredNames));
+
+            // The pre-conversion database snapshot resolves recipe ingredients by name, so they must be mapped too.
+            Step("SeedIngredients", () => ObjectIdSeeder.SeedIngredients(ItemRegistration.Prefabs));
+
+            // CoreLib resolves the names to ObjectIDs at the loot table conversion, after the seeds above.
+            Step("Loot", LootRegistration.RegisterAll);
+        }
+
+        private static void Step(string name, Action action)
+        {
             try
             {
-                // Bake-time setting: must be bound before the database conversion.
-                Settings.Register(this);
-
-                // Runtime data blocks are refused once ScriptableData has started loading.
-                ItemRegistration.RegisterAll(API.ModLoader.LoadedMods.FirstOrDefault(m => m.Handlers.Contains(this)));
-
-                // Must precede the database conversion, which numbers every object it finds unmapped.
-                ObjectIdSeeder.SeedAll(ItemRegistration.RegisteredNames);
-
-                // The pre-conversion database snapshot resolves recipe ingredients by name, so they must be mapped too.
-                ObjectIdSeeder.SeedIngredients(ItemRegistration.Prefabs);
-
-                // CoreLib resolves the names to ObjectIDs at the loot table conversion, after the seeds above.
-                LootRegistration.RegisterAll();
+                action();
             }
             catch (Exception e)
             {
-                Debug.LogError($"[CompleteTools] EarlyInit: {e}");
+                Debug.LogError($"[CompleteTools] {name}: {e}");
             }
         }
 

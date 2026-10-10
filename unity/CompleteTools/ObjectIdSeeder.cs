@@ -77,6 +77,11 @@ namespace CompleteTools
                 foreach (var ingredient in item.requiredObjectsToCraft)
                 {
                     string name = ingredient.objectName;
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        Debug.LogError($"[CompleteTools] {prefab.objectName}: a recipe ingredient has no object name; its recipe would be unresolved");
+                        continue;
+                    }
                     if (lookup.ContainsKey(name))
                         continue;
                     if (Enum.TryParse(name, out ObjectID id) && id != ObjectID.None)
