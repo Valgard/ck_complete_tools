@@ -86,7 +86,12 @@ namespace CompleteTools
                 if (entry.Placement == Placement.Gap)
                 {
                     if (entry.Index >= current.Count)
+                    {
+                        // Gated off: nothing would be written here anyway, so a slot past the end is no error.
+                        if (entry.Item != null && item == null)
+                            continue;
                         errors.Add(plan.Station + ": slot " + entry.Index + " does not exist, the list has " + current.Count + " entries");
+                    }
                     else if (!current[entry.Index].IsPlaceholder)
                     {
                         // Gated off: nothing would be written here anyway, so another mod's item in the slot is no error.

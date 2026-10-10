@@ -452,6 +452,11 @@ def main():
     pq = prefab_query()
     results = [check(name, pq) for name in TOOLS]  # report every prefab, not just the first
     ok = all(results)
+    # ADR 001: the Relucite Sledge Hammer always breaks Excavation Rock but stays below the pickaxe.
+    sledge, pick = TOOLS["ReluciteSledge"][3], TOOLS["ReluciteMiningPick"][3]
+    if not sledge < pick:
+        print(f"INVARIANT VIOLATED: Relucite Sledge Hammer multiplier {sledge} must stay below the Relucite Pickaxe's {pick}")
+        ok = False
     sys.exit(0 if ok else 1)
 
 

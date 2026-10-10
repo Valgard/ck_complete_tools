@@ -5,6 +5,14 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) —
 entries describe what shipped per release, not every commit. The topmost
 `## [x.y.z]` entry is the current published version.
 
+## [Unreleased]
+
+### Fixed
+
+- With the loot-tool setting off, a workbench whose recipe list is shorter than
+  expected no longer logs an error for a hammer slot that would not have been
+  written anyway.
+
 ## [1.0.0]
 
 First release: every core tool in every material, from Wood to Relucite.

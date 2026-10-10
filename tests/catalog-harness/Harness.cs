@@ -114,6 +114,12 @@ namespace CompleteTools.Tests
                     && shortGap.Errors[0].Contains("slot 3 does not exist")
                     && shortGap.Errors[1].Contains("slot 4 does not exist")
             );
+            // Gated off, the sledge slot past the end would not be written anyway: only the active entry is reported.
+            var shortGapOff = SlotPlanner.Plan(Station("SolariteWorkbench"), Slots(3, 2), false);
+            Check(
+                "GapBeyondListEnd_GatedOffIsSilent",
+                Writes(shortGapOff) == "2:SolariteShovel" && shortGapOff.Errors.Count == 1 && shortGapOff.Errors[0].Contains("slot 3 does not exist")
+            );
             var longer = SlotPlanner.Plan(Station("IronWorkBench"), Slots(19), true);
             Check(
                 "LongerList_AppendsAfterForeignEntries",
