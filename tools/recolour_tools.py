@@ -868,6 +868,12 @@ def main():
     )
     ap.add_argument("tools", nargs="*", help="with --cut: only these objectNames")
     a = ap.parse_args()
+    if a.tools and not a.cut:
+        ap.error("tool names are only accepted with --cut")
+    unknown = sorted(set(a.tools) - TOOLS.keys())
+    if unknown:
+        # A typo would otherwise cut nothing and still report every sheet verified.
+        ap.error(f"unknown tools: {', '.join(unknown)}")
     if a.cut:
         cut(set(a.tools))
     else:
