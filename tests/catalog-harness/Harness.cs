@@ -222,10 +222,6 @@ namespace CompleteTools.Tests
                     )
             );
             Check("GateOnlyOnLootTools", AllEntries().Where(e => e.Gate == Gate.LootToolsSetting).All(e => GateIsLootTool(e.Item)));
-            var relSledge = tools.FirstOrDefault(t => t.ObjectName == "ReluciteSledge");
-            var relPick = tools.FirstOrDefault(t => t.ObjectName == "ReluciteMiningPick");
-            Check("ReluciteHammerBelowPickaxe", relSledge != null && relPick != null && relSledge.PowerMultiplier == 0.85f && relPick.PowerMultiplier == 0.89f);
-            Check("ResizableAboveOneByOne", tools.All(t => (t.Size > 1) == t.Resizable));
             Check(
                 "EveryNewToolPlacedOnce",
                 tools.All(t => AllEntries().Count(e => e.Item == t.ObjectName && !e.IsVanilla) == 1)

@@ -35,7 +35,7 @@ This mod's fake mod.io id is **9999983**.
 
 Runtime classes in the `CompleteTools` namespace, by when they run:
 
-- **`ToolCatalog`** — pure data: the twelve tools (`NewTools`), every
+- **`ToolCatalog`** — pure data: the twelve tools' names (`NewTools`), every
   workbench's additions with index, gate and placement (`Stations`), and the loot
   rows (`Loot`). `NewTools` is **append-only**: `FixedObjectIds` resolves hash
   collisions in its order.
@@ -186,9 +186,9 @@ uv run tools/set_prefab_values.py --check    # verify only, exit 1 on mismatch
 Run it with the Editor closed. It edits only the fields it names, refuses a
 prefab whose component set does not match its kind, writes `AreaLevelAuthoring.level`
 itself (the conversion reads it as serialized; only the Editor's `OnValidate`
-derives it), and verifies through `utils/prefab_query.py`. `ToolCatalog.cs`
-carries the power multipliers and sizes a second time, with no cross-check —
-change both.
+derives it), and verifies through `utils/prefab_query.py`. Its table is the
+only copy of the game values: `ToolCatalog.NewTools` carries just the object
+names, because nothing at runtime reads more.
 
 **Editing a prefab in the Inspector on macOS.** Fields of a component with a
 data-block reference revert in the normal Inspector: its `DataBlockRefDrawer`

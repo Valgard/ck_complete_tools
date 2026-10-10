@@ -16,33 +16,26 @@ namespace CompleteTools
         Window,
     }
 
-    /// <summary>One of the mod's new tools. Kind is Shovel, Hoe, MiningPick, FishingRod or Sledge; Size is the edge length.</summary>
+    /// <summary>
+    /// One of the mod's new tools. Only the object name lives here, because it is all the runtime reads; the game
+    /// values (kind, power, size, durability, recipe) are written into the prefabs by tools/set_prefab_values.py
+    /// and live only there.
+    /// </summary>
     public sealed class ToolDef
     {
         public string ObjectName { get; }
 
-        public string Kind { get; }
-
-        public string Material { get; }
-
-        public float PowerMultiplier { get; }
-
-        public int Size { get; }
-
-        public bool Resizable { get; }
-
-        public ToolDef(string objectName, string kind, string material, float powerMultiplier, int size, bool resizable)
+        public ToolDef(string objectName)
         {
             ObjectName = objectName;
-            Kind = kind;
-            Material = material;
-            PowerMultiplier = powerMultiplier;
-            Size = size;
-            Resizable = resizable;
         }
     }
 
-    /// <summary>A slot on a workbench list. Index is the slot on the vanilla list; a null Item is a padding placeholder.</summary>
+    /// <summary>
+    /// A slot on a workbench list; a null Item is a padding placeholder. For a Gap entry Index is the absolute slot
+    /// on the vanilla list. For a Window entry it is the vanilla layout's slot, and only its offset from the
+    /// station's first Window item counts: the planner re-bases it onto the list's current end.
+    /// </summary>
     public sealed class SlotEntry
     {
         public int Index { get; }
@@ -65,7 +58,11 @@ namespace CompleteTools
         }
     }
 
-    /// <summary>The additions to one workbench; Station is the vanilla ObjectID name and ExpectedLength the vanilla list length.</summary>
+    /// <summary>
+    /// The additions to one workbench; Station is the vanilla ObjectID name and ExpectedLength the vanilla list length.
+    /// ExpectedLength and the padding rows (null Item) describe the vanilla layout for the reader and the harness:
+    /// <see cref="SlotPlanner"/> ignores both and derives the padding from the list's current length.
+    /// </summary>
     public sealed class StationPlan
     {
         public string Station { get; }
@@ -101,9 +98,6 @@ namespace CompleteTools
 
     public static class ToolCatalog
     {
-        private static ToolDef Tool(string name, string kind, string material, float power, int size) =>
-            new ToolDef(name, kind, material, power, size, size > 1);
-
         private static SlotEntry New(int index, string name, Placement placement, Gate gate = Gate.Always) =>
             new SlotEntry(index, name, false, gate, placement);
 
@@ -129,18 +123,18 @@ namespace CompleteTools
         // Append new tools at the end and never reorder: FixedObjectIds probes collisions in this order.
         public static readonly IReadOnlyList<ToolDef> NewTools = new ToolDef[]
         {
-            Tool("WoodSledge", "Sledge", "Wood", 0.6f, 1),
-            Tool("CopperFishingRod", "FishingRod", "Copper", 0.8f, 1),
-            Tool("OctarineHoe", "Hoe", "Octarine", 0f, 6),
-            Tool("GalaxiteHoe", "Hoe", "Galaxite", 0f, 7),
-            Tool("SolariteHoe", "Hoe", "Solarite", 0f, 8),
-            Tool("ReluciteHoe", "Hoe", "Relucite", 0f, 9),
-            Tool("SolariteShovel", "Shovel", "Solarite", 1.1f, 4),
-            Tool("ReluciteShovel", "Shovel", "Relucite", 1.1f, 5),
-            Tool("ReluciteMiningPick", "MiningPick", "Relucite", 0.89f, 1),
-            Tool("ReluciteFishingRod", "FishingRod", "Relucite", 0.95f, 1),
-            Tool("SolariteSledge", "Sledge", "Solarite", 0.7f, 1),
-            Tool("ReluciteSledge", "Sledge", "Relucite", 0.85f, 1),
+            new ToolDef("WoodSledge"),
+            new ToolDef("CopperFishingRod"),
+            new ToolDef("OctarineHoe"),
+            new ToolDef("GalaxiteHoe"),
+            new ToolDef("SolariteHoe"),
+            new ToolDef("ReluciteHoe"),
+            new ToolDef("SolariteShovel"),
+            new ToolDef("ReluciteShovel"),
+            new ToolDef("ReluciteMiningPick"),
+            new ToolDef("ReluciteFishingRod"),
+            new ToolDef("SolariteSledge"),
+            new ToolDef("ReluciteSledge"),
         };
 
         public static readonly IReadOnlyList<StationPlan> Stations = new StationPlan[]
