@@ -9,6 +9,9 @@
 .vscode/
 *.swp
 
+# Python bytecode, written when the tools/ scripts run
+__pycache__/
+
 # Build artifacts
 bin/
 obj/
