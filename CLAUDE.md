@@ -12,9 +12,8 @@ setting that makes the loot-only tools (all nine hammers, Garden Trowel, both
 Hand Drills) craftable. Personal-use, non-commercial (Pugstorm EULA).
 
 The parent `../CLAUDE.md` holds the mod-agnostic SDK guidance shared with the
-sibling mods. The design, with every number and the reasoning behind it, is
-`docs/specs/2026-10-08-complete-tools-design.md`; the in-game acceptance tests
-are `docs/manual-tests.md`.
+sibling mods. Why the mod is built this way, and what was rejected: [`docs/adrs/001-runtime-tools-with-fixed-object-ids.md`](docs/adrs/001-runtime-tools-with-fixed-object-ids.md);
+the in-game acceptance tests are `docs/manual-tests.md`.
 
 ## Build and test
 

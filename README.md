@@ -90,8 +90,8 @@ English and German. Translations are welcome — the texts are in
 ## Development
 
 `CLAUDE.md` holds the architecture, the build and the gotchas;
-`docs/manual-tests.md` the in-game acceptance tests;
-`docs/specs/2026-10-08-complete-tools-design.md` the design with its numbers.
+`docs/manual-tests.md` the in-game acceptance tests; [`docs/adrs/001-runtime-tools-with-fixed-object-ids.md`](docs/adrs/001-runtime-tools-with-fixed-object-ids.md)
+the design decisions and the alternatives rejected.
 
 Build and install a dev build from the repo root with `../utils/build.sh`; the
 offline harness for the catalogue and the slot planner runs with
