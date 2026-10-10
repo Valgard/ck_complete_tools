@@ -19,12 +19,13 @@ namespace CompleteTools
 
         public static void Error(string context, Exception e)
         {
-            string key = context + "|" + e.GetType().FullName + "|" + e.Message;
+            // No e.GetType(): Type.Name is MemberInfo.Name, and System.Reflection fails the load-time sandbox.
+            string key = context + "|" + e.Message;
             if (Counts.TryGetValue(key, out long count))
             {
                 Counts[key] = ++count;
                 if (IsPowerOfTen(count))
-                    Debug.LogError($"[CompleteTools] {context}: the same {e.GetType().Name} again, {count} times so far");
+                    Debug.LogError($"[CompleteTools] {context}: the same fault again, {count} times so far: {e.Message}");
                 return;
             }
 
