@@ -9,8 +9,8 @@ namespace CompleteTools
 {
     /// <summary>
     /// Puts the mod's tool prefabs into the object database: one runtime
-    /// <see cref="EntityAuthoringDataBlock"/> per <see cref="ToolCatalog.NewTools"/> entry
-    /// whose prefab the mod ships.
+    /// <see cref="EntityAuthoringDataBlock"/> per <see cref="ToolCatalog.NewTools"/> entry.
+    /// Every entry ships a prefab; one that is not found is logged as an error and skipped.
     /// </summary>
     public static class ItemRegistration
     {
@@ -56,7 +56,8 @@ namespace CompleteTools
             {
                 if (!prefabs.TryGetValue(tool.ObjectName, out var authoring))
                 {
-                    Debug.LogWarning($"[CompleteTools] No prefab for {tool.ObjectName}; skipping it");
+                    // Every catalogue tool ships a prefab, so a missing one is a packaging defect, not a choice.
+                    Debug.LogError($"[CompleteTools] No prefab for {tool.ObjectName}; it will not exist in game");
                     continue;
                 }
 

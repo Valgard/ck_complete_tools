@@ -15,8 +15,8 @@ namespace CompleteTools
         public const int RangeSize = 10000;
 
         /// <summary>
-        /// Name to id for the whole catalogue, whether or not a prefab ships for an entry, so adding a
-        /// prefab later does not renumber anything. Changing an id breaks multiplayer between versions.
+        /// Name to id for the whole catalogue, independent of which prefabs actually registered, so a
+        /// tool that fails to load renumbers nothing. Changing an id breaks multiplayer between versions.
         /// </summary>
         public static readonly IReadOnlyDictionary<string, int> ByName = Assign(CatalogueNames());
 

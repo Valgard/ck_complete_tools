@@ -90,7 +90,7 @@ namespace CompleteTools
 
             if (!ItemRegistration.IsRegistered(write.Item))
             {
-                Debug.LogWarning($"[CompleteTools] {station}: {write.Item} is not registered, leaving slot {write.Index} empty");
+                Debug.LogError($"[CompleteTools] {station}: {write.Item} is not registered, leaving slot {write.Index} empty");
                 return default;
             }
 
