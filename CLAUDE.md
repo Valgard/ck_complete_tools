@@ -243,6 +243,13 @@ C# types, CoreLib and ModSettingsMenu, are also in the runtime asmdef's
 
 `requiredOn: 3`: items, recipes and loot are needed on both sides.
 
+## Not yet built
+
+`docs/roadmap.md` holds the open points, each with what is settled and what is
+still to decide — among them whether hand drills and the Garden Trowel get
+material versions of their own, which the mod's rule of taking values from
+vanilla neighbours cannot answer.
+
 ## Publishing
 
 `../utils/upload.sh` publishes to mod.io and the Steam Workshop. The version and
