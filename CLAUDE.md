@@ -176,9 +176,11 @@ v2-only call: `Settings.cs` must use only API that the published v1 has, or the
 mod fails with `CompileFailed` for every v1 user.
 
 If a player reports the setting not sticking: General Mod Config Menu sets
-`SaveOnConfigSet = false` on the CoreLib `ConfigFile`s that exist when it runs
-(two of its three sites skip CoreLib's own files, `RegisterFile` does not), so
-nothing is written. Measured; disabling it fixed the save.
+`SaveOnConfigSet = false` on the CoreLib `ConfigFile`s that exist when one of
+its passes runs — its menu's `Awake`, and `ConfigSyncSystem.OnCreate` again for
+every new world — skipping files whose path starts with `CoreLib` (ours does
+not), so nothing is written. Measured; disabling it fixed the save. Details:
+`../docs/ck/persistence.md`.
 
 ## Prefabs, values and sprites
 
