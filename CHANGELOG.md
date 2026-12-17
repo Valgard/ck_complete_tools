@@ -5,10 +5,21 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) —
 entries describe what shipped per release, not every commit. The topmost
 `## [x.y.z]` entry is the current published version.
 
-## [Unreleased]
+## [1.1.0]
+
+Works with Core Keeper 1.3.1. That update had stopped the mod from loading, so
+none of its tools were in the game.
+
+### Changed
+
+- **Requires Core Keeper 1.3.1.** This version does not run on 1.3.0 any more;
+  stay on 1.0.0 for a 1.3.0 game.
 
 ### Fixed
 
+- **The mod loads again, with all its tools.** If you opened a world on 1.3.1
+  while the mod was not loading, the game may have removed its tools from that
+  world. They have to be crafted again.
 - With the loot-tool setting off, a workbench whose recipe list is shorter than
   expected no longer logs an error for a hammer slot that would not have been
   written anyway.

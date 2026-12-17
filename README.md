@@ -41,7 +41,7 @@ Always on, and undone when the mod is removed:
 
 ## Requirements
 
-- Core Keeper 1.3
+- Core Keeper 1.3.1 (verified on 1.3.1.3); version 1.0.0 is the last for 1.3.0
 - [CoreLib](https://mod.io/g/corekeeper/m/corelib) — item registration, loot and tool sizes
 - *Simple Crafting Pool Extender* — the extra workbench windows
 - *Mod Settings Menu* — the setting
