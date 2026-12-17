@@ -13,7 +13,7 @@ namespace CompleteTools
     /// <see cref="CraftingBuilding.GetCraftingUISettings"/> (declared on the class itself) is read from
     /// <c>SmallTitleUIBackground.Update</c> for every window, every frame, and returns a settings object
     /// shared by all buildings of that kind, so the padded copy is cached and the shared object is never touched.
-    /// Pug.Other on 1.3.0.6: the getter :318081, the Update :370819, the warning :370852.
+    /// Pug.Other on 1.3.1.3: the getter :278617, the Update :331887, the warning :331920.
     /// </summary>
     [HarmonyPatch(typeof(CraftingBuilding), nameof(CraftingBuilding.GetCraftingUISettings))]
     internal static class WindowTitlePatch
@@ -61,7 +61,11 @@ namespace CompleteTools
                         titles.Add(ToolsTerm);
                     entry.Source = __result;
                     entry.Windows = windows;
-                    entry.Padded = new CraftingBuilding.CraftingUISettings(__result.craftingUIBackgroundVariation, titles.ToArray());
+                    entry.Padded = new CraftingBuilding.CraftingUISettings
+                    {
+                        titles = titles,
+                        craftingUIBackgroundVariation = __result.craftingUIBackgroundVariation,
+                    };
                 }
                 __result = entry.Padded;
             }
