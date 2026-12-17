@@ -65,7 +65,15 @@ namespace CompleteTools
                 // by address before converting them, so a per-launch Guid.NewGuid() could let client
                 // and dedicated server number the modded ObjectIDs differently. ObjectIdSeeder fixes
                 // the ids outright; this keeps our own blocks from adding randomness should seeding fail.
-                var block = API.DataBlocks.CreateRuntimeInstance<EntityAuthoringDataBlock>(mod.ModId, AddressFor(tool.ObjectName));
+                //
+                // overloadExisting must be false: the overload without it makes the block a replacement for the one
+                // at that address, and since 1.3.1 a replacement whose target does not exist is dropped without a
+                // message (ScriptableData.Initialize). The tool then has no object at all.
+                var block = API.DataBlocks.CreateRuntimeInstance<EntityAuthoringDataBlock>(
+                    mod.ModId,
+                    AddressFor(tool.ObjectName),
+                    overloadExisting: false
+                );
                 block.prefab = authoring.gameObject;
                 block.name = tool.ObjectName;
                 authoring.authoringRef = block;
