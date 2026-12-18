@@ -254,7 +254,10 @@ What the code shows:
    for `CraftingAuthoring.canCraftObjects`. On a **dedicated server, `Init` runs after
    `StartEcs`**, according to repo `CLAUDE.md` § "Burst-compiled systems" and the
    `reference_ck_burstdisabler_dedicated_server` memory. That ordering was measured
-   there, not re-traced here.
+   there, not re-traced here. (Corrected 2026-12-18: that is the 1.2 order. Since
+   1.3 the dedicated server's `StartEcs` runs the loader's update before it
+   converts its world, so `Init` comes first there too; see the core_keeper
+   handbook, database-and-baking.)
 5. `EarlyInit` is too early. Runtime data blocks are refused once
    `ScriptableData.isLoading || isLoaded` (`PugMod.Loader:2286-2289`), which means
    ScriptableData has not loaded during `EarlyInit`, and `GetDataBlocks` is a plain
