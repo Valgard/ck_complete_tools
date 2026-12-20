@@ -127,16 +127,19 @@ Residual, rod-side: switching the rod off live removes its entry with
 `RemoveAll`, shifting our Iron window until a restart. The fix belongs in the
 rod (write a placeholder instead).
 
-### A trailing window of placeholders shows as an empty window
+### Trailing placeholders can open an empty window
 
-With the setting off, the Wood, Tin, Iron and Scarlet workbenches showed an
-empty fourth window although vanilla's
-`SimpleCraftingUIContainer.ShowCraftingUI` skips a window with no available
-recipe (`Pug.Other:339027`). Simple Crafting Pool Extender is not the cause: its
-extra windows go through the same check. So that range was not pure `None` for
-the game, and why is not traced. The planner therefore drops placeholder writes
-past the list's end and past the last written item. Items never move; only
-trailing padding goes.
+With the setting off, an earlier version left placeholders at the end of the
+Wood, Tin, Iron and Scarlet lists, and an empty fourth window appeared. The
+cause is vanilla's range check in `SimpleCraftingUIContainer.ShowCraftingUI`: it
+stops at the end of the whole buffer, not of the active category, so a last
+range shorter than six slots is filled up with the next category's entries and
+passes. The Wood workbench itself has no categories and shows no such window
+(measured on 1.3.1.3, 2026-12-20); its list does where a higher workbench shows
+it as a category. Mechanism: `../docs/ck/database-and-baking.md`, "How a station
+window lays out the list". The planner therefore drops placeholder writes past
+the list's end and past the last written item. Items never move; only trailing
+padding goes.
 
 ### Every added window needs a title
 

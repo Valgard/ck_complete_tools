@@ -87,15 +87,15 @@ The remaining decisions follow from the drivers:
   holds, never where it is, so a slot's index is the same in both layouts. At
   Galaxite and Solarite the tools fill vanilla's existing gaps, each written
   only over a true placeholder and skipped with an error if another mod holds
-  it. Everywhere else they form a window of their own after the list's
-  *current* end, padded to the next six-slot boundary; a station that would
-  need a sixth window is skipped. Trailing placeholders are not written,
-  because a window of placeholders shows as an empty window. The injection runs
-  on the first `Update`, after every mod's `Init`: Caveling Divining Rod
-  appends in its own `Init`, and the loader's order between independent mods is
-  not ours to choose. Added windows get vanilla's `tools` title through a
-  postfix on `CraftingBuilding.GetCraftingUISettings`, because titles live on a
-  graphical prefab out of runtime reach.
+  it. Everywhere else they form a window of their own after the list's *current*
+  end, padded to the next six-slot boundary; a station that would need a sixth
+  window is skipped. Trailing placeholders are not written, because a last range
+  they leave short of six slots can open an empty window. The injection runs on
+  the first `Update`, after every mod's `Init`: Caveling Divining Rod appends in
+  its own `Init`, and the loader's order between independent mods is not ours to
+  choose. Added windows get vanilla's `tools` title through a postfix on
+  `CraftingBuilding.GetCraftingUISettings`, because titles live on a graphical
+  prefab out of runtime reach.
 - **The setting is per player.** A Mod Settings Menu v1 toggle, bound in
   `EarlyInit` and read once by the workbench injection on the first `Update`,
   applied only after a restart. v1 has no access level, and code against the
