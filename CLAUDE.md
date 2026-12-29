@@ -60,6 +60,9 @@ Runtime classes in the `CompleteTools` namespace, by when they run:
   (only for the object carrying `PugDatabaseAuthoring`): Galaxite Sledge Hammer
   +20 `CoralPlank`, Galaxite Shovel 4×4, both idempotent edits of the vanilla
   `ObjectInfo`. Nothing is written to disk.
+- **`LavaFishingSwapSystem` / `LavaFishingRestoreSystem`** — two ECS systems
+  around the game's player state update that let the Relucite Fishing Rod fish in
+  lava; see below.
 - **`WindowTitlePatch`** — postfix on `CraftingBuilding.GetCraftingUISettings`:
   returns a cached copy with the vanilla term `tools` for every window past the
   prefab's titles.
@@ -149,6 +152,17 @@ which is out of runtime reach, hence the postfix. It never mutates the returned
 settings — they are shared by every building of that kind — and recomputes the
 window count from the live recipe list, because another mod may have appended or
 the planner trimmed.
+
+### Lava fishing is a hardcoded list of two rods
+
+`PlayerState.Fishing.UpdateState` allows lava only for `GalaxiteFishingRod` and
+`SolariteFishingRod`, by ObjectID; nothing on a prefab can opt in. It runs in the
+Burst-compiled job of `UpdatePlayerStateSystem`, which computes every player
+state, so a Harmony patch would take all of that off Burst. Instead the mod uses
+the game's own hook groups around that system: the rod's id in `EquippedObjectCD`
+becomes the Solarite rod's at the end of `BeforeUpdateStateSystemGroup` and is
+restored at the start of `AfterUpdateStateSystemGroup`. If a game update adds
+another reader of that id to the fishing state, it will see a Solarite rod.
 
 ### Bare object names
 

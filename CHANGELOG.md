@@ -5,6 +5,13 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) —
 entries describe what shipped per release, not every commit. The topmost
 `## [x.y.z]` entry is the current published version.
 
+## [1.1.1]
+
+### Fixed
+
+- **The Relucite Fishing Rod can fish in lava**, like the Galaxite and Solarite
+  rods. The line used to come straight back.
+
 ## [1.1.0]
 
 Works with Core Keeper 1.3.1. That update had stopped the mod from loading, so

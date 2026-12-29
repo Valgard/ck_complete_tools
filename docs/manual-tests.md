@@ -3,7 +3,7 @@
 The catalogue and the slot planner have an offline harness (`dotnet run
 --project tests/catalog-harness`). Everything else — the items, the workbenches,
 the vanilla corrections, loot, multiplayer — only shows in the running game, so
-it is checked here after a build. The fourteen tests below are the release
+it is checked here after a build. The fifteen tests below are the release
 acceptance list; the table under [Results](#results) records the last run.
 
 ## Setup
@@ -270,6 +270,23 @@ loaded, every workbench opened and a few tools used:
 Expected: no warning or error from Complete Tools in either log, no
 `CompileFailed`, no `Missing title for crafting UI window`.
 
+### 15. The Relucite Fishing Rod in lava
+
+At a lava lake in the Desert, and at any water:
+
+1. Relucite rod, lava: the float stays in, and a catch comes up. The log has one
+   `Lava fishing active for the Relucite Fishing Rod in <world>` line per world.
+2. Relucite rod, water: works as before.
+3. While the line is out, and after the catch, the slot, tooltip and rod in hand
+   still show the Relucite rod.
+4. Switch slots while the line is out in lava. To the Galaxite or Solarite rod:
+   the line stays out, because the game ends fishing only for an item that is no
+   rod. To a lower rod: the line comes back. To anything else: fishing ends. The
+   rod in the first slot is still the Relucite one each time, and also after
+   leaving and reloading the world.
+5. Solarite rod, lava: still works. Copper rod, lava: the line still comes back.
+6. Repeat step 1 on the dedicated server.
+
 ## Results
 
 Record each run here: date, game build, client or server, which mods were
@@ -297,3 +314,11 @@ Extender; Caveling Divining Rod added for test 13. Test 11 ran on a
 | 12. Dedicated server | PASS | the twelve `ObjectID` lines identical on client and server |
 | 13. Caveling Divining Rod | PASS | Iron Workbench: rod alone in window 4, Iron Sledge Hammer and Garden Trowel in window 5, both titled "Werkzeuge"; client and server |
 | 14. Whole session | PASS | no Complete Tools warning or error, no `CompileFailed`, no missing-title warning |
+
+**Run of 2026-12-29**, test 15 only, game build 1.3.1.3, client and local
+dedicated server, with the full everyday mod set (35 mods) rather than the set
+above.
+
+| Test | Result | Notes |
+|---|---|---|
+| 15. Relucite rod in lava | PASS | caught in lava in singleplayer and on the server; the log line appeared once per world; lower rods refused, Galaxite and Solarite unchanged; rod kept after slot switches and a reload |
